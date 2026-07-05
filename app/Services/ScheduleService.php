@@ -45,7 +45,7 @@ class ScheduleService extends BaseService
     public function createSchedule(array $data): int
     {
         // Add business validation logic here if needed (e.g., overlapping schedules)
-        return $this->scheduleRepo->create([
+        $scheduleId = $this->scheduleRepo->create([
             'movie_id'   => $data['movie_id'],
             'studio_id'  => $data['studio_id'],
             'show_date'  => $data['show_date'],
@@ -54,6 +54,14 @@ class ScheduleService extends BaseService
             'price'      => $data['price'],
             'status'     => $data['status'] ?? 'active',
         ]);
+
+        // If the movie was archived, automatically set it back to now_playing
+        $movie = $this->movieRepo->findById((int)$data['movie_id']);
+        if ($movie && $movie->status === 'archived') {
+            $this->movieRepo->update((int)$data['movie_id'], ['status' => 'now_playing']);
+        }
+
+        return $scheduleId;
     }
 
     public function updateSchedule(int $id, array $data): bool
@@ -74,9 +82,17 @@ class ScheduleService extends BaseService
         return (bool) $this->scheduleRepo->softDelete($id);
     }
 
+    /**
+     * Get movies valid for new/edited schedule forms.
+     *
+     * FIX: Previously used findAll() which returned ALL movies including
+     * archived ones, allowing Admins to create schedules for non-active films.
+     * Now delegates to MovieRepository::getMoviesForScheduleForm() which
+     * enforces status IN ('now_playing', 'coming_soon') AND deleted_at IS NULL.
+     */
     public function getAllMovies()
     {
-        return $this->movieRepo->findAll(); // Or only active ones
+        return $this->movieRepo->getMoviesForScheduleForm();
     }
 
     public function getAllCinemas()

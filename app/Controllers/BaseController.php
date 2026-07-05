@@ -41,5 +41,15 @@ abstract class BaseController extends Controller
 
         // Preload any models, libraries, etc, here.
         // $this->session = service('session');
+
+        // Fetch cinemas for global context selector
+        $cinemaRepo = new \App\Repositories\CinemaRepository();
+        $globalCinemas = $cinemaRepo->getActiveCinemas();
+        $activeCinemaId = \App\Services\CinemaContext::id();
+        $activeCinemaName = \App\Services\CinemaContext::name() ?? 'Select Cinema';
+
+        \Config\Services::renderer()->setVar('globalCinemas', $globalCinemas);
+        \Config\Services::renderer()->setVar('activeCinemaId', $activeCinemaId);
+        \Config\Services::renderer()->setVar('activeCinemaName', $activeCinemaName);
     }
 }

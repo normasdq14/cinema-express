@@ -21,8 +21,8 @@ class UserEntity extends Entity
     
     protected $dates   = ['created_at', 'updated_at', 'deleted_at'];
     protected $casts   = [
-        'id' => 'integer',
-        'membership_level_id' => 'integer',
+        'id' => '?int',
+        'membership_level_id' => '?int',
     ];
 
     public function setPassword(string $pass)

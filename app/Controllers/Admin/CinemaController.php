@@ -23,21 +23,38 @@ class CinemaController extends BaseController
 
         $cinemas = $this->cinemaService->getAllCinemas($filters, 15);
 
+        $headerActions = '';
+        if (can('cinemas.create')) {
+            $headerActions = '
+                <a href="'.base_url('admin/cinemas/create').'" class="inline-flex items-center gap-2 bg-primary hover:bg-red-700 text-white text-sm font-medium px-4 py-2 rounded-lg shadow shadow-primary/30 transition-all">
+                    <i class="fa-solid fa-plus"></i> Add Cinema
+                </a>
+            ';
+        }
+
         return view('admin/cinemas/index', [
-            'title'       => 'Cinema Management',
-            'breadcrumbs' => ['Cinemas' => '#'],
-            'cinemas'     => $cinemas,
-            'pager'       => $this->cinemaService->getPager(),
-            'filters'     => $filters,
+            'title'          => 'Cinema Management',
+            'breadcrumbs'    => ['Cinemas' => '#'],
+            'header_actions' => $headerActions,
+            'cinemas'        => $cinemas,
+            'pager'          => $this->cinemaService->getPager(),
+            'filters'        => $filters,
         ]);
     }
 
     public function create()
     {
+        $headerActions = '
+            <a href="'.base_url('admin/cinemas').'" class="inline-flex items-center gap-2 bg-card hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </a>
+        ';
+
         return view('admin/cinemas/form', [
-            'title'       => 'Add New Cinema',
-            'breadcrumbs' => ['Cinemas' => base_url('admin/cinemas'), 'Add New' => '#'],
-            'cinema'      => null,
+            'title'          => 'Add New Cinema',
+            'breadcrumbs'    => ['Cinemas' => base_url('admin/cinemas'), 'Add New' => '#'],
+            'header_actions' => $headerActions,
+            'cinema'         => null,
         ]);
     }
 
@@ -65,10 +82,24 @@ class CinemaController extends BaseController
     {
         try {
             $cinema = $this->cinemaService->getCinemaDetail((int) $id);
+            $headerActions = '';
+            if (can('cinemas.edit')) {
+                $headerActions .= '
+                    <a href="'.base_url('admin/cinemas/edit/'.$cinema->id).'" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                        <i class="fa-solid fa-pen"></i> Edit
+                    </a>
+                ';
+            }
+            $headerActions .= '
+                <a href="'.base_url('admin/cinemas').'" class="inline-flex items-center gap-2 bg-card hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </a>
+            ';
             return view('admin/cinemas/show', [
-                'title'       => 'Cinema Detail',
-                'breadcrumbs' => ['Cinemas' => base_url('admin/cinemas'), 'Detail' => '#'],
-                'cinema'      => $cinema,
+                'title'          => 'Cinema Detail',
+                'breadcrumbs'    => ['Cinemas' => base_url('admin/cinemas'), 'Detail' => '#'],
+                'header_actions' => $headerActions,
+                'cinema'         => $cinema,
             ]);
         } catch (\Exception $e) {
             return redirect()->to(base_url('admin/cinemas'))->with('error', $e->getMessage());
@@ -79,10 +110,16 @@ class CinemaController extends BaseController
     {
         try {
             $cinema = $this->cinemaService->getCinemaDetail((int) $id);
+            $headerActions = '
+                <a href="'.base_url('admin/cinemas').'" class="inline-flex items-center gap-2 bg-card hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </a>
+            ';
             return view('admin/cinemas/form', [
-                'title'       => 'Edit Cinema',
-                'breadcrumbs' => ['Cinemas' => base_url('admin/cinemas'), 'Edit' => '#'],
-                'cinema'      => $cinema,
+                'title'          => 'Edit Cinema',
+                'breadcrumbs'    => ['Cinemas' => base_url('admin/cinemas'), 'Edit' => '#'],
+                'header_actions' => $headerActions,
+                'cinema'         => $cinema,
             ]);
         } catch (\Exception $e) {
             return redirect()->to(base_url('admin/cinemas'))->with('error', $e->getMessage());

@@ -19,11 +19,11 @@
         }
     </script>
 </head>
-<body class="bg-dark text-white font-sans antialiased flex items-center justify-center min-h-screen">
-    <div class="w-full max-w-md p-8 space-y-8 bg-zinc-900 rounded-xl shadow-2xl border border-zinc-800">
+<body class="bg-card text-white font-sans antialiased flex items-center justify-center min-h-screen">
+    <div class="w-full max-w-md p-8 space-y-8 bg-card rounded-xl shadow-2xl border border-zinc-800">
         <div class="text-center">
             <h1 class="text-3xl font-bold text-primary tracking-tight">Cinema Express</h1>
-            <p class="mt-2 text-sm text-zinc-400">Enter your email to receive a password reset link</p>
+            <p class="mt-2 text-sm text-zinc-500">Enter your email to receive a password reset link</p>
         </div>
 
         <?php if (session()->getFlashdata('success')) : ?>
@@ -35,8 +35,8 @@
         <form class="mt-8 space-y-6" action="<?= base_url('forgot-password') ?>" method="POST">
             <?= csrf_field() ?>
             <div>
-                <label for="email" class="block text-sm font-medium text-zinc-300">Email address</label>
-                <input id="email" name="email" type="email" required class="mt-1 block w-full px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-md text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="name@example.com">
+                <label for="email" class="block text-sm font-medium text-zinc-400">Email address</label>
+                <input id="email" name="email" type="email" required class="mt-1 block w-full px-3 py-2 bg-card border border-zinc-700 rounded-md text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="name@example.com">
                 <?php if (session('errors.email')) : ?>
                     <p class="text-red-500 text-xs mt-1"><?= session('errors.email') ?></p>
                 <?php endif; ?>
@@ -47,7 +47,7 @@
             </button>
         </form>
 
-        <p class="text-center text-sm text-zinc-400">
+        <p class="text-center text-sm text-zinc-500">
             Remembered your password?
             <a href="<?= base_url('login') ?>" class="font-medium text-primary hover:text-red-400">Sign in</a>
         </p>

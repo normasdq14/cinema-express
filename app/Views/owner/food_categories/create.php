@@ -1,0 +1,62 @@
+<?= $this->extend('layouts/owner') ?>
+<?= $this->section('content') ?>
+
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+    <div>
+        <h1 class="text-2xl font-bold text-white">Create Food Category</h1>
+        <nav class="text-sm text-zinc-600 mt-1">
+            <i class="fa-solid fa-house mr-1"></i>
+            <a href="<?= base_url('owner/dashboard') ?>" class="hover:text-white">Dashboard</a>
+            <i class="fa-solid fa-chevron-right text-xs mx-2"></i>
+            <a href="<?= base_url('owner/food-categories') ?>" class="hover:text-white">Food Categories</a>
+            <i class="fa-solid fa-chevron-right text-xs mx-2"></i>
+            <span class="text-zinc-500 font-medium">Create</span>
+        </nav>
+    </div>
+    <a href="<?= base_url('owner/food-categories') ?>"
+       class="inline-flex items-center gap-2 bg-card hover:bg-card border border-zinc-700 text-zinc-500 font-medium px-4 py-2 rounded-lg transition-colors">
+        <i class="fa-solid fa-arrow-left"></i> Back
+    </a>
+</div>
+<div class="bg-card/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-zinc-800 rounded-xl overflow-hidden max-w-3xl">
+    <div class="px-6 py-4 border-b border-zinc-800">
+        <h2 class="font-semibold text-white">Category Information</h2>
+    </div>
+    
+    <form action="<?= base_url('owner/food-categories/store') ?>" method="POST" enctype="multipart/form-data" class="p-6 space-y-6">
+        <?= csrf_field() ?>
+        
+        <div>
+            <label class="block text-sm font-medium text-zinc-500 mb-1.5">Category Name <span class="text-primary">*</span></label>
+            <input type="text" name="name" value="<?= old('name') ?>" required
+                   class="w-full px-4 py-2.5 bg-card border border-zinc-700 text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary placeholder-zinc-500 transition-colors">
+        </div>
+        
+        <div>
+            <label class="block text-sm font-medium text-zinc-500 mb-1.5">Description</label>
+            <textarea name="description" rows="3"
+                      class="w-full px-4 py-2.5 bg-card border border-zinc-700 text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary placeholder-zinc-500 transition-colors"><?= old('description') ?></textarea>
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-zinc-500 mb-1.5">Image</label>
+            <input type="file" name="image" accept="image/*"
+                   class="w-full px-4 py-2 bg-card border border-zinc-700 text-zinc-500 text-sm rounded-lg file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-card file:text-white hover:file:bg-card transition-colors">
+            <p class="text-xs text-zinc-600 mt-2">Optional. Recommended size: 400x400px.</p>
+        </div>
+        
+        <div class="flex items-center gap-3">
+            <input type="checkbox" name="is_active" id="is_active" value="1" <?= old('is_active', '1') ? 'checked' : '' ?>
+                   class="w-4 h-4 rounded border-zinc-700 bg-card text-primary focus:ring-primary focus:ring-offset-zinc-900">
+            <label for="is_active" class="text-sm font-medium text-zinc-500 cursor-pointer">Active</label>
+        </div>
+
+        <div class="pt-6 border-t border-zinc-800">
+            <button type="submit" class="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-primary hover:bg-red-700 text-white font-medium px-6 py-2.5 rounded-lg shadow shadow-primary/30 transition-all">
+                <i class="fa-solid fa-save"></i> Save Category
+            </button>
+        </div>
+    </form>
+</div>
+
+<?= $this->endSection() ?>

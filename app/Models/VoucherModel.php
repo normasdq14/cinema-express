@@ -13,8 +13,9 @@ class VoucherModel extends Model
     protected $useSoftDeletes   = true;
 
     protected $allowedFields    = [
-        'code', 'type', 'discount_value', 'max_discount', 'min_purchase',
-        'usage_limit', 'start_date', 'end_date'
+        'code', 'status', 'type', 'discount_value', 'max_discount', 'min_purchase',
+        'usage_limit', 'claim_limit', 'voucher_type', 'usage_per_user', 'first_booking_only', 'valid_days', 'movie_id',
+        'start_date', 'end_date',
     ];
 
     protected $useTimestamps = true;

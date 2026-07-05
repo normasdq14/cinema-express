@@ -66,21 +66,37 @@ class BookingService extends BaseService
         return $db->table('seats')->whereIn('id', $seatIds)->get()->getResult();
     }
 
-    public function createBooking(int $userId, int $scheduleId, array $seatIds, ?string $voucherCode = null): string
+    public function createBooking(int $userId, int $scheduleId, array $seatIds, ?string $voucherCode = null, ?string $transactionUuid = null): string
     {
         $db = \Config\Database::connect();
         
-        // Start Transaction to ensure atomicity
-        $db->transBegin();
+        $db->transException(true);
+        $db->transStart();
 
         try {
-            // 1. Verify Schedule
-            $schedule = $this->scheduleRepo->findById($scheduleId);
+            // 1. Verify Schedule with Pessimistic Locking (FOR UPDATE)
+            // This ensures no other transaction can book seats for this schedule simultaneously
+            $query = $db->query("SELECT id, status, price, movie_id, show_date, start_time, end_time FROM schedules WHERE id = ? FOR UPDATE", [$scheduleId]);
+            $schedule = $query->getRow();
+            
             if (!$schedule || $schedule->status !== 'active') {
                 throw new \Exception("Schedule is not available.");
             }
 
-            // 2. Verify Seats availability
+            // Prevent booking schedules that have already passed their end time
+            $scheduleEndDateTime = $schedule->show_date . ' ' . $schedule->end_time;
+            if (strtotime($scheduleEndDateTime) <= time()) {
+                throw new \Exception("This schedule has already finished.");
+            }
+
+            // 2. Verify Seats availability & Apply Pessimistic Locking
+            $seatIdsStr = implode(',', array_map('intval', $seatIds));
+            $lockedSeats = $db->query("SELECT id FROM seats WHERE id IN ($seatIdsStr) FOR UPDATE")->getResult();
+            
+            if (count($lockedSeats) !== count($seatIds)) {
+                throw new \Exception("One or more selected seats are invalid.");
+            }
+
             $bookedSeatIds = $this->bookingSeatRepo->getBookedSeatIdsForSchedule($scheduleId);
             foreach ($seatIds as $sId) {
                 if (in_array($sId, $bookedSeatIds)) {
@@ -95,16 +111,19 @@ class BookingService extends BaseService
             $discount     = 0;
             $voucherId    = null;
 
-            // 4. Apply Voucher if provided
+            // 4. Apply Voucher if provided (full server-side validation — cannot be bypassed)
             if (!empty($voucherCode)) {
-                $voucherService = new VoucherService(); // reuse logic
-                $validity = $voucherService->checkVoucherValidity($voucherCode, $totalPrice);
+                $voucherService = new VoucherService();
+                
+                // Resolve movieId for movie-restriction validation
+                $movie = (new \App\Repositories\MovieRepository())->findById($schedule->movie_id);
+                $movieId = $movie ? (int)$movie->id : null;
+
+                // This runs ALL validations: date, global quota, per-user, first booking, valid days, movie
+                $validity = $voucherService->checkVoucherValidity($voucherCode, $totalPrice, $userId, $movieId);
                 
                 $discount  = $validity['discount_amount'];
                 $voucherId = $validity['voucher']->id;
-
-                // Increment voucher usage
-                $this->voucherRepo->incrementUsage($voucherId);
             }
 
             $finalAmount = max(0, $totalPrice - $discount);
@@ -113,7 +132,8 @@ class BookingService extends BaseService
             $bookingCode = 'BKS-' . date('Ymd') . '-' . strtoupper(substr(md5(uniqid(mt_rand(), true)), 0, 6));
 
             // 6. Insert Booking
-            $bookingId = $this->bookingRepo->create([
+            $bookingData = [
+                'transaction_uuid'=> $transactionUuid,
                 'user_id'         => $userId,
                 'schedule_id'     => $scheduleId,
                 'voucher_id'      => $voucherId,
@@ -124,9 +144,20 @@ class BookingService extends BaseService
                 'final_amount'    => $finalAmount,
                 'total_amount'    => $finalAmount,
                 'status'          => 'pending',
-            ]);
+            ];
+            $bookingId = $this->bookingRepo->create($bookingData);
 
-            // 7. Insert Booking Seats
+            // 7. Record Voucher Usage in voucher_usages table
+            if ($voucherId !== null) {
+                $this->voucherRepo->recordUsage(
+                    (int) $voucherId,
+                    (int) $userId,
+                    (int) $bookingId,
+                    (float) $discount
+                );
+            }
+
+            // 8. Insert Booking Seats
             $bookingSeatsData = [];
             $now = date('Y-m-d H:i:s');
             foreach ($seatIds as $sId) {
@@ -139,17 +170,29 @@ class BookingService extends BaseService
             }
             $this->bookingSeatRepo->bulkInsert($bookingSeatsData);
 
-            // Commit Transaction
-            if ($db->transStatus() === false) {
-                $db->transRollback();
-                throw new \Exception("Failed to save booking data.");
-            } else {
-                $db->transCommit();
-                return $bookingCode;
-            }
+            // 9. Dispatch Notification
+            $notifService = new \App\Services\NotificationService();
+            $movie = (new \App\Repositories\MovieRepository())->findById($schedule->movie_id);
+            $movieTitle = $movie ? $movie->title : 'Film';
+            $notifService->dispatch(
+                'database',
+                'Pesanan Berhasil Dibuat',
+                "Pesanan tiket $bookingCode untuk film $movieTitle berhasil dibuat. Silakan lakukan pembayaran sebelum waktu habis.",
+                'info',
+                'normal',
+                $userId,
+                null, null, null,
+                $transactionUuid
+            );
+
+            $db->transComplete();
+
+            return $bookingCode;
 
         } catch (\Exception $e) {
-            $db->transRollback();
+            if ($db->transStatus() === false) {
+                $db->transRollback();
+            }
             throw $e;
         }
     }
@@ -166,7 +209,97 @@ class BookingService extends BaseService
 
     public function getUserHistory(int $userId, int $perPage = 10)
     {
-        return $this->bookingRepo->getUserBookings($userId, $perPage);
+        $bookings = $this->bookingRepo->getUserBookings($userId, $perPage);
+        
+        // Fetch seats for each booking to display in history
+        foreach ($bookings as $booking) {
+            $booking->seats = $this->bookingSeatRepo->getSeatsForBooking($booking->id);
+        }
+        
+        return $bookings;
+    }
+
+    public function getAllBookings(array $filters = [], int $perPage = 15)
+    {
+        return $this->bookingRepo->getAllBookingsWithFilters($filters, $perPage);
+    }
+
+    public function getBookingDetailById(int $id)
+    {
+        $booking = $this->bookingRepo->findById($id);
+        if (!$booking) throw new \Exception("Booking not found.");
+        return $this->getBookingDetailByCode($booking->booking_code);
+    }
+
+    public function updateStatus(int $id, string $newStatus, int $adminId): bool
+    {
+        $db = \Config\Database::connect();
+        $db->transBegin();
+
+        try {
+            $booking = $this->bookingRepo->findById($id);
+            if (!$booking) {
+                throw new \Exception("Booking not found.");
+            }
+
+            $oldStatus = $booking->status;
+            if ($oldStatus === $newStatus) {
+                $db->transRollback();
+                return true;
+            }
+
+            $this->bookingRepo->update($id, ['status' => $newStatus]);
+
+            // Add Audit Log
+            $db->table('audit_logs')->insert([
+                'user_id'    => $adminId,
+                'action'     => 'update_status',
+                'module'     => 'bookings',
+                'record_id'  => $id,
+                'old_values' => json_encode(['status' => $oldStatus]),
+                'new_values' => json_encode(['status' => $newStatus]),
+                'ip_address' => request()->getIPAddress(),
+                'user_agent' => request()->getUserAgent()->getAgentString(),
+                'created_at' => date('Y-m-d H:i:s'),
+                'updated_at' => date('Y-m-d H:i:s'),
+            ]);
+
+            if ($db->transStatus() === false) {
+                $db->transRollback();
+                throw new \Exception("Failed to update status.");
+            }
+
+            // Dispatch Notification for Status Update
+            $notifService = new \App\Services\NotificationService();
+            $notifTitle = 'Status Pesanan Diperbarui';
+            $notifMessage = "Status pesanan tiket Anda ({$booking->booking_code}) telah berubah menjadi " . strtoupper($newStatus) . ".";
+            $notifType = 'info';
+
+            if ($newStatus === 'paid') {
+                $notifTitle = 'Pembayaran Berhasil! 🎉';
+                $notifMessage = "Hore! Pembayaran tiket {$booking->booking_code} berhasil dikonfirmasi. Tiket siap digunakan.";
+                $notifType = 'success';
+            } elseif (in_array($newStatus, ['cancelled', 'rejected', 'expired'])) {
+                $notifTitle = 'Pesanan Dibatalkan';
+                $notifType = 'danger';
+            }
+
+            $notifService->dispatch(
+                'database',
+                $notifTitle,
+                $notifMessage,
+                $notifType,
+                'normal',
+                $booking->user_id
+            );
+
+            $db->transCommit();
+            return true;
+
+        } catch (\Exception $e) {
+            $db->transRollback();
+            throw $e;
+        }
     }
     
     public function getPager()

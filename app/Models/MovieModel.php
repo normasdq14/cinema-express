@@ -13,7 +13,7 @@ class MovieModel extends Model
     protected $useSoftDeletes   = true;
 
     protected $allowedFields    = [
-        'title', 'description', 'duration', 'poster_url',
+        'title', 'description', 'director', 'actors', 'duration', 'poster_url',
         'trailer_url', 'rating', 'status'
     ];
 

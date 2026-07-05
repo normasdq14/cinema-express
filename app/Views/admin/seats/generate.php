@@ -4,17 +4,17 @@
 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
     <div>
         <h1 class="text-2xl font-bold text-white">Generate Seats Layout</h1>
-        <nav class="text-sm text-zinc-500 mt-1">
+        <nav class="text-sm text-zinc-600 mt-1">
             <i class="fa-solid fa-house mr-1"></i>
             <a href="<?= base_url('admin/dashboard') ?>" class="hover:text-white">Dashboard</a>
             <i class="fa-solid fa-chevron-right text-xs mx-2"></i>
             <a href="<?= base_url('admin/seats') ?>" class="hover:text-white">Seats</a>
             <i class="fa-solid fa-chevron-right text-xs mx-2"></i>
-            <span class="text-zinc-300 font-medium">Generate</span>
+            <span class="text-zinc-400 font-medium">Generate</span>
         </nav>
     </div>
     <a href="<?= base_url('admin/seats') ?>"
-       class="inline-flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-300 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+       class="inline-flex items-center gap-2 bg-card hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
         <i class="fa-solid fa-arrow-left"></i> Back
     </a>
 </div>
@@ -40,8 +40,8 @@
                 <h2 class="text-base font-semibold text-white mb-5 pb-4 border-b border-zinc-800">Target Studio</h2>
                 <div class="space-y-4">
                     <div>
-                        <label class="block text-sm font-medium text-zinc-300 mb-1.5">Cinema <span class="text-primary">*</span></label>
-                        <select name="cinema_id" id="gen_cinema_id" required class="w-full px-3 py-2.5 bg-zinc-900 border border-zinc-700 text-white text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary transition-colors">
+                        <label class="block text-sm font-medium text-zinc-400 mb-1.5">Cinema <span class="text-primary">*</span></label>
+                        <select name="cinema_id" id="gen_cinema_id" required class="w-full px-3 py-2.5 bg-card border border-zinc-700 text-white text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary transition-colors">
                             <option value="">-- Choose Cinema --</option>
                             <?php foreach ($cinemas as $cinema): ?>
                                 <option value="<?= $cinema->id ?>" <?= ($selectedCinemaId == $cinema->id) ? 'selected' : '' ?>><?= esc($cinema->name) ?></option>
@@ -50,8 +50,8 @@
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-zinc-300 mb-1.5">Studio <span class="text-primary">*</span></label>
-                        <select name="studio_id" id="gen_studio_id" required class="w-full px-3 py-2.5 bg-zinc-900 border border-zinc-700 text-white text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary transition-colors" <?= empty($studios) ? 'disabled' : '' ?>>
+                        <label class="block text-sm font-medium text-zinc-400 mb-1.5">Studio <span class="text-primary">*</span></label>
+                        <select name="studio_id" id="gen_studio_id" required class="w-full px-3 py-2.5 bg-card border border-zinc-700 text-white text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary transition-colors" <?= empty($studios) ? 'disabled' : '' ?>>
                             <option value="">-- Choose Studio --</option>
                             <?php foreach ($studios as $studio): ?>
                                 <option value="<?= $studio->id ?>"><?= esc($studio->name) ?></option>
@@ -73,14 +73,14 @@
             <div class="bg-card border border-zinc-800 rounded-xl p-6">
                 <div class="flex justify-between items-center mb-5 pb-4 border-b border-zinc-800">
                     <h2 class="text-base font-semibold text-white">Row Configuration</h2>
-                    <button type="button" id="add-row-btn" class="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-medium px-3 py-1.5 rounded transition-colors">
+                    <button type="button" id="add-row-btn" class="bg-card hover:bg-zinc-700 text-zinc-400 text-xs font-medium px-3 py-1.5 rounded transition-colors">
                         <i class="fa-solid fa-plus mr-1"></i> Add Row
                     </button>
                 </div>
                 
-                <div class="bg-zinc-900/50 rounded-lg border border-zinc-800 p-4">
+                <div class="bg-card/50 rounded-lg border border-zinc-800 p-4">
                     <!-- Table Header -->
-                    <div class="grid grid-cols-12 gap-4 mb-2 pb-2 border-b border-zinc-800 text-xs font-semibold text-zinc-400">
+                    <div class="grid grid-cols-12 gap-4 mb-2 pb-2 border-b border-zinc-800 text-xs font-semibold text-zinc-500">
                         <div class="col-span-2 text-center">Row Letter</div>
                         <div class="col-span-4 text-center">Number of Columns</div>
                         <div class="col-span-4 text-center">Seat Type</div>
@@ -92,13 +92,13 @@
                         <!-- Initial Row A -->
                         <div class="grid grid-cols-12 gap-4 items-center row-item">
                             <div class="col-span-2">
-                                <input type="text" name="rows[A][name]" value="A" readonly class="w-full px-2 py-2 bg-zinc-800 border border-zinc-700 text-white text-center text-sm rounded-lg font-bold">
+                                <input type="text" name="rows[A][name]" value="A" readonly class="w-full px-2 py-2 bg-card border border-zinc-700 text-white text-center text-sm rounded-lg font-bold">
                             </div>
                             <div class="col-span-4">
-                                <input type="number" name="rows[A][cols]" value="10" min="1" max="50" required class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary text-center">
+                                <input type="number" name="rows[A][cols]" value="10" min="1" max="50" required class="w-full px-3 py-2 bg-card border border-zinc-700 text-white text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary text-center">
                             </div>
                             <div class="col-span-4">
-                                <select name="rows[A][type]" class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-zinc-300 text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary">
+                                <select name="rows[A][type]" class="w-full px-3 py-2 bg-card border border-zinc-700 text-zinc-400 text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary">
                                     <option value="regular">Regular</option>
                                     <option value="sweetbox">Sweetbox</option>
                                     <option value="wheelchair">Wheelchair</option>
@@ -113,7 +113,7 @@
                     </div>
                 </div>
                 
-                <p class="text-xs text-zinc-500 mt-4"><i class="fa-solid fa-circle-info mr-1"></i> Row letters will automatically increment (A, B, C...). Number of columns defines how many seats are in that row (e.g. 1 to 10).</p>
+                <p class="text-xs text-zinc-600 mt-4"><i class="fa-solid fa-circle-info mr-1"></i> Row letters will automatically increment (A, B, C...). Number of columns defines how many seats are in that row (e.g. 1 to 10).</p>
             </div>
         </div>
 
@@ -164,13 +164,13 @@
         const html = `
             <div class="grid grid-cols-12 gap-4 items-center row-item">
                 <div class="col-span-2">
-                    <input type="text" name="rows[${rowChar}][name]" value="${rowChar}" readonly class="w-full px-2 py-2 bg-zinc-800 border border-zinc-700 text-white text-center text-sm rounded-lg font-bold">
+                    <input type="text" name="rows[${rowChar}][name]" value="${rowChar}" readonly class="w-full px-2 py-2 bg-card border border-zinc-700 text-white text-center text-sm rounded-lg font-bold">
                 </div>
                 <div class="col-span-4">
-                    <input type="number" name="rows[${rowChar}][cols]" value="10" min="1" max="50" required class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-white text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary text-center">
+                    <input type="number" name="rows[${rowChar}][cols]" value="10" min="1" max="50" required class="w-full px-3 py-2 bg-card border border-zinc-700 text-white text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary text-center">
                 </div>
                 <div class="col-span-4">
-                    <select name="rows[${rowChar}][type]" class="w-full px-3 py-2 bg-zinc-900 border border-zinc-700 text-zinc-300 text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary">
+                    <select name="rows[${rowChar}][type]" class="w-full px-3 py-2 bg-card border border-zinc-700 text-zinc-400 text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary">
                         <option value="regular">Regular</option>
                         <option value="sweetbox">Sweetbox</option>
                         <option value="wheelchair">Wheelchair</option>

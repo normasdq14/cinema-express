@@ -15,7 +15,7 @@ $bgClass = $color === 'primary' ? 'bg-primary/10 text-primary' : "bg-{$color}-50
 <div class="bg-card border border-zinc-800 rounded-xl p-6 shadow-sm hover:shadow-md hover:border-zinc-700 transition-all">
     <div class="flex justify-between items-start">
         <div>
-            <p class="text-zinc-400 text-sm font-medium mb-1"><?= esc($title) ?></p>
+            <p class="text-zinc-500 text-sm font-medium mb-1"><?= esc($title) ?></p>
             <h3 class="text-3xl font-bold text-white"><?= esc($value) ?></h3>
         </div>
         <div class="w-12 h-12 rounded-lg <?= $bgClass ?> flex items-center justify-center">
@@ -34,7 +34,7 @@ $bgClass = $color === 'primary' ? 'bg-primary/10 text-primary' : "bg-{$color}-50
                 <i class="fa-solid fa-arrow-trend-down mr-1 text-xs"></i> <?= esc($trend_value) ?>
             </span>
         <?php endif; ?>
-        <span class="text-zinc-500 ml-2">vs last month</span>
+        <span class="text-zinc-600 ml-2">vs last month</span>
     </div>
     <?php endif; ?>
 </div>

@@ -20,12 +20,41 @@ class RoleController extends BaseController
     public function index()
     {
         $roles = $this->roleService->getAllRoles();
-        return view('admin/roles/index', ['roles' => $roles]);
+        $headerActions = '
+            <a href="'.base_url('admin/roles/create').'" class="inline-flex items-center gap-2 bg-primary hover:bg-red-700 text-white text-sm font-medium px-4 py-2 rounded-lg shadow shadow-primary/30 transition-all">
+                <i class="fa-solid fa-plus"></i> Create New Role
+            </a>
+        ';
+
+        return view('admin/roles/index', [
+            'roles'          => $roles,
+            'title'          => 'Manage Roles',
+            'breadcrumbs'    => ['Roles' => '#'],
+            'header_actions' => $headerActions
+        ]);
     }
 
     public function create()
     {
-        return view('admin/roles/form', ['role' => null]);
+        $permissions = $this->permissionService->getAllPermissions();
+
+        $headerActions = '
+            <a href="'.base_url('admin/roles').'" class="inline-flex items-center gap-2 bg-card hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </a>
+        ';
+
+        return view('admin/roles/form', [
+            'role'           => null,
+            'permissions'    => $permissions,
+            'rolePermIds'    => [],
+            'title'          => 'Create New Role',
+            'breadcrumbs'    => [
+                'Roles'  => base_url('admin/roles'),
+                'Create' => '#'
+            ],
+            'header_actions' => $headerActions
+        ]);
     }
 
     public function store()
@@ -36,7 +65,13 @@ class RoleController extends BaseController
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
-        $this->roleService->createRole(['name' => $this->request->getPost('name')]);
+        $roleId = $this->roleService->createRole(['name' => $this->request->getPost('name')]);
+        
+        $permissions = $this->request->getPost('permissions') ?? [];
+        if (!empty($permissions)) {
+            $this->roleService->assignPermissionsToRole($roleId, $permissions);
+        }
+
         return redirect()->to('/admin/roles')->with('success', 'Role created successfully.');
     }
 
@@ -50,10 +85,22 @@ class RoleController extends BaseController
         
         $rolePermIds = array_map(function($p) { return $p->id; }, $rolePermissions);
 
+        $headerActions = '
+            <a href="'.base_url('admin/roles').'" class="inline-flex items-center gap-2 bg-card hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </a>
+        ';
+
         return view('admin/roles/form', [
-            'role' => $role, 
-            'permissions' => $permissions,
-            'rolePermIds' => $rolePermIds
+            'role'           => $role, 
+            'permissions'    => $permissions,
+            'rolePermIds'    => $rolePermIds,
+            'title'          => 'Edit Role',
+            'breadcrumbs'    => [
+                'Roles' => base_url('admin/roles'),
+                'Edit'  => '#'
+            ],
+            'header_actions' => $headerActions
         ]);
     }
 

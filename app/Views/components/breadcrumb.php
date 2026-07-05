@@ -3,7 +3,7 @@
     <div>
         <h1 class="text-2xl font-bold text-white tracking-tight"><?= esc($title) ?></h1>
         <?php if (isset($breadcrumbs) && is_array($breadcrumbs)): ?>
-        <nav class="flex text-sm text-zinc-500 mt-1" aria-label="Breadcrumb">
+        <nav class="flex text-sm text-zinc-600 mt-1" aria-label="Breadcrumb">
             <ol class="inline-flex items-center space-x-1 md:space-x-2">
                 <li class="inline-flex items-center">
                     <a href="<?= base_url('admin/dashboard') ?>" class="hover:text-white transition-colors">
@@ -15,7 +15,7 @@
                         <div class="flex items-center">
                             <i class="fa-solid fa-chevron-right text-xs mx-1"></i>
                             <?php if ($url === '#'): ?>
-                                <span class="text-zinc-300 ml-1 font-medium"><?= esc($label) ?></span>
+                                <span class="text-zinc-400 ml-1 font-medium"><?= esc($label) ?></span>
                             <?php else: ?>
                                 <a href="<?= $url ?>" class="hover:text-white ml-1 transition-colors"><?= esc($label) ?></a>
                             <?php endif; ?>

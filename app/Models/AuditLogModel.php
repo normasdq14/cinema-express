@@ -13,8 +13,9 @@ class AuditLogModel extends Model
     protected $useSoftDeletes   = false;
 
     protected $allowedFields    = [
-        'user_id', 'user_name', 'action', 'module', 'description',
-        'ip_address', 'user_agent', 'old_data', 'new_data'
+        'correlation_id', 'user_id', 'user_name', 'action', 'module', 'description',
+        'ip_address', 'user_agent', 'request_url', 'severity', 'reference_id', 
+        'cinema_id', 'department', 'old_values', 'new_values'
     ];
 
     protected $useTimestamps = true;

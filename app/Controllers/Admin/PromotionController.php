@@ -23,21 +23,38 @@ class PromotionController extends BaseController
 
         $promotions = $this->promotionService->getAllPromotions($filters, 15);
 
+        $headerActions = '';
+        if (can('promotions.create')) {
+            $headerActions = '
+                <a href="'.base_url('admin/promotions/create').'" class="inline-flex items-center gap-2 bg-primary hover:bg-red-700 text-white text-sm font-medium px-4 py-2 rounded-lg shadow shadow-primary/30 transition-all">
+                    <i class="fa-solid fa-plus"></i> Add Promotion
+                </a>
+            ';
+        }
+
         return view('admin/promotions/index', [
-            'title'       => 'Promotion Management',
-            'breadcrumbs' => ['Promotions' => '#'],
-            'promotions'  => $promotions,
-            'pager'       => $this->promotionService->getPager(),
-            'filters'     => $filters,
+            'title'          => 'Promotion Management',
+            'breadcrumbs'    => ['Promotions' => '#'],
+            'header_actions' => $headerActions,
+            'promotions'     => $promotions,
+            'pager'          => $this->promotionService->getPager(),
+            'filters'        => $filters,
         ]);
     }
 
     public function create()
     {
+        $headerActions = '
+            <a href="'.base_url('admin/promotions').'" class="inline-flex items-center gap-2 bg-card hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </a>
+        ';
+
         return view('admin/promotions/form', [
-            'title'       => 'Add New Promotion',
-            'breadcrumbs' => ['Promotions' => base_url('admin/promotions'), 'Add New' => '#'],
-            'promotion'   => null,
+            'title'          => 'Add New Promotion',
+            'breadcrumbs'    => ['Promotions' => base_url('admin/promotions'), 'Add New' => '#'],
+            'header_actions' => $headerActions,
+            'promotion'      => null,
         ]);
     }
 
@@ -67,10 +84,17 @@ class PromotionController extends BaseController
     {
         try {
             $promotion = $this->promotionService->getPromotionDetail((int) $id);
+            $headerActions = '
+                <a href="'.base_url('admin/promotions').'" class="inline-flex items-center gap-2 bg-card hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </a>
+            ';
+
             return view('admin/promotions/form', [
-                'title'       => 'Edit Promotion',
-                'breadcrumbs' => ['Promotions' => base_url('admin/promotions'), 'Edit' => '#'],
-                'promotion'   => $promotion,
+                'title'          => 'Edit Promotion',
+                'breadcrumbs'    => ['Promotions' => base_url('admin/promotions'), 'Edit' => '#'],
+                'header_actions' => $headerActions,
+                'promotion'      => $promotion,
             ]);
         } catch (\Exception $e) {
             return redirect()->to(base_url('admin/promotions'))->with('error', $e->getMessage());

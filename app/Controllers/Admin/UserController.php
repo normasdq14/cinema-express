@@ -23,24 +23,41 @@ class UserController extends BaseController
 
         $users = $this->userService->getAllUsers($filters, 15);
 
+        $headerActions = '';
+        if (can('users.create')) {
+            $headerActions = '
+                <a href="'.base_url('admin/users/create').'" class="inline-flex items-center gap-2 bg-primary hover:bg-red-700 text-white text-sm font-medium px-4 py-2 rounded-lg shadow shadow-primary/30 transition-all">
+                    <i class="fa-solid fa-plus"></i> Add User
+                </a>
+            ';
+        }
+
         return view('admin/users/index', [
-            'title'       => 'User Management',
-            'breadcrumbs' => ['Users' => '#'],
-            'users'       => $users,
-            'pager'       => model(\App\Models\UserModel::class)->pager,
-            'filters'     => $filters,
+            'title'          => 'User Management',
+            'breadcrumbs'    => ['Users' => '#'],
+            'header_actions' => $headerActions,
+            'users'          => $users,
+            'pager'          => model(\App\Models\UserModel::class)->pager,
+            'filters'        => $filters,
         ]);
     }
 
     public function create()
     {
+        $headerActions = '
+            <a href="'.base_url('admin/users').'" class="inline-flex items-center gap-2 bg-card hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </a>
+        ';
+
         return view('admin/users/form', [
-            'title'       => 'Add New User',
-            'breadcrumbs' => ['Users' => base_url('admin/users'), 'Add New' => '#'],
-            'user'        => null,
-            'userRoles'   => [],
-            'roles'       => $this->userService->getAllRoles(),
-            'memberships' => $this->userService->getAllMembershipLevels(),
+            'title'          => 'Add New User',
+            'breadcrumbs'    => ['Users' => base_url('admin/users'), 'Add New' => '#'],
+            'header_actions' => $headerActions,
+            'user'           => null,
+            'userRoles'      => [],
+            'roles'          => $this->userService->getAllRoles(),
+            'memberships'    => $this->userService->getAllMembershipLevels(),
         ]);
     }
 
@@ -72,12 +89,27 @@ class UserController extends BaseController
     {
         try {
             $detail = $this->userService->getUserDetail($id);
+            $headerActions = '';
+            if (can('users.edit')) {
+                $headerActions .= '
+                    <a href="'.base_url('admin/users/edit/'.$id).'" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                        <i class="fa-solid fa-pen"></i> Edit
+                    </a>
+                ';
+            }
+            $headerActions .= '
+                <a href="'.base_url('admin/users').'" class="inline-flex items-center gap-2 bg-card hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </a>
+            ';
+
             return view('admin/users/show', [
-                'title'       => 'User Detail',
-                'breadcrumbs' => ['Users' => base_url('admin/users'), 'Detail' => '#'],
-                'user'        => $detail->user,
-                'userRoles'   => $detail->roles,
-                'membership'  => $detail->membership,
+                'title'          => 'User Detail',
+                'breadcrumbs'    => ['Users' => base_url('admin/users'), 'Detail' => '#'],
+                'header_actions' => $headerActions,
+                'user'           => $detail->user,
+                'userRoles'      => $detail->roles,
+                'membership'     => $detail->membership,
             ]);
         } catch (\Exception $e) {
             return redirect()->to(base_url('admin/users'))->with('error', $e->getMessage());
@@ -88,13 +120,20 @@ class UserController extends BaseController
     {
         try {
             $detail = $this->userService->getUserDetail($id);
+            $headerActions = '
+                <a href="'.base_url('admin/users').'" class="inline-flex items-center gap-2 bg-card hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </a>
+            ';
+
             return view('admin/users/form', [
-                'title'       => 'Edit User',
-                'breadcrumbs' => ['Users' => base_url('admin/users'), 'Edit' => '#'],
-                'user'        => $detail->user,
-                'userRoles'   => array_map(fn($r) => $r->id, $detail->roles),
-                'roles'       => $this->userService->getAllRoles(),
-                'memberships' => $this->userService->getAllMembershipLevels(),
+                'title'          => 'Edit User',
+                'breadcrumbs'    => ['Users' => base_url('admin/users'), 'Edit' => '#'],
+                'header_actions' => $headerActions,
+                'user'           => $detail->user,
+                'userRoles'      => array_map(fn($r) => $r->id, $detail->roles),
+                'roles'          => $this->userService->getAllRoles(),
+                'memberships'    => $this->userService->getAllMembershipLevels(),
             ]);
         } catch (\Exception $e) {
             return redirect()->to(base_url('admin/users'))->with('error', $e->getMessage());

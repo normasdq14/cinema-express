@@ -19,18 +19,29 @@ class RoleFilter implements FilterInterface
             return;
         }
 
-        $auth = new AuthLibrary();
+        $activeRole = \App\Services\UserScopeService::getActiveScope()['role'] ?? null;
         $hasRole = false;
 
         foreach ($arguments as $role) {
-            if ($auth->hasRole($role)) {
+            if ($activeRole === $role) {
                 $hasRole = true;
                 break;
             }
         }
 
+        // Fallback to AuthLibrary global roles if they are a super_admin trying to access global resources
         if (!$hasRole) {
-            return redirect()->back()->with('error', 'You do not have the required role to access this page.');
+            $auth = new AuthLibrary();
+            foreach ($arguments as $role) {
+                if ($auth->hasRole($role)) {
+                    $hasRole = true;
+                    break;
+                }
+            }
+        }
+
+        if (!$hasRole) {
+            return redirect()->back()->with('error', 'You do not have the required role in your current scope to access this page.');
         }
     }
 

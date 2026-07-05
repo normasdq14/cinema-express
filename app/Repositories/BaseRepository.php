@@ -51,4 +51,9 @@ abstract class BaseRepository implements BaseRepositoryInterface
     {
         return $this->model->delete($id); // soft delete if enabled in model
     }
+
+    public function getPager()
+    {
+        return $this->model->pager;
+    }
 }

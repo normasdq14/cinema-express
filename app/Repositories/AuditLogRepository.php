@@ -43,6 +43,10 @@ class AuditLogRepository extends BaseRepository
             $builder = $builder->where('DATE(created_at) <=', $filters['date_to']);
         }
 
+        if (isset($filters['cinema_id'])) {
+            $builder = $builder->where('cinema_id', $filters['cinema_id']);
+        }
+
         return $builder->orderBy('id', 'DESC')->paginate($perPage, 'default');
     }
 

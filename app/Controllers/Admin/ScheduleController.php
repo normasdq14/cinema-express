@@ -24,27 +24,44 @@ class ScheduleController extends BaseController
 
         $schedules = $this->scheduleService->getAllSchedules($filters, 15);
 
+        $headerActions = '';
+        if (can('schedules.create')) {
+            $headerActions = '
+                <a href="'.base_url('admin/schedules/create').'" class="inline-flex items-center gap-2 bg-primary hover:bg-red-700 text-white text-sm font-medium px-4 py-2 rounded-lg shadow shadow-primary/30 transition-all">
+                    <i class="fa-solid fa-plus"></i> Add Schedule
+                </a>
+            ';
+        }
+
         return view('admin/schedules/index', [
-            'title'       => 'Schedule Management',
-            'breadcrumbs' => ['Schedules' => '#'],
-            'schedules'   => $schedules,
-            'movies'      => $this->scheduleService->getAllMovies(),
-            'cinemas'     => $this->scheduleService->getAllCinemas(),
-            'pager'       => $this->scheduleService->getPager(),
-            'filters'     => $filters,
+            'title'          => 'Schedule Management',
+            'breadcrumbs'    => ['Schedules' => '#'],
+            'header_actions' => $headerActions,
+            'schedules'      => $schedules,
+            'movies'         => $this->scheduleService->getAllMovies(),
+            'cinemas'        => $this->scheduleService->getAllCinemas(),
+            'pager'          => $this->scheduleService->getPager(),
+            'filters'        => $filters,
         ]);
     }
 
     public function create()
     {
+        $headerActions = '
+            <a href="'.base_url('admin/schedules').'" class="inline-flex items-center gap-2 bg-card hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </a>
+        ';
+
         return view('admin/schedules/form', [
-            'title'       => 'Add New Schedule',
-            'breadcrumbs' => ['Schedules' => base_url('admin/schedules'), 'Add New' => '#'],
-            'schedule'    => null,
-            'movies'      => $this->scheduleService->getAllMovies(),
-            'cinemas'     => $this->scheduleService->getAllCinemas(),
+            'title'            => 'Add New Schedule',
+            'breadcrumbs'      => ['Schedules' => base_url('admin/schedules'), 'Add New' => '#'],
+            'header_actions'   => $headerActions,
+            'schedule'         => null,
+            'movies'           => $this->scheduleService->getAllMovies(),
+            'cinemas'          => $this->scheduleService->getAllCinemas(),
             'selectedCinemaId' => null,
-            'studios'     => []
+            'studios'          => []
         ]);
     }
 
@@ -78,14 +95,21 @@ class ScheduleController extends BaseController
             $selectedCinemaId = $schedule->cinema->id ?? null;
             $studios = $selectedCinemaId ? $this->scheduleService->getStudiosByCinema($selectedCinemaId) : [];
 
+            $headerActions = '
+                <a href="'.base_url('admin/schedules').'" class="inline-flex items-center gap-2 bg-card hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </a>
+            ';
+
             return view('admin/schedules/form', [
-                'title'       => 'Edit Schedule',
-                'breadcrumbs' => ['Schedules' => base_url('admin/schedules'), 'Edit' => '#'],
-                'schedule'    => $schedule,
-                'movies'      => $this->scheduleService->getAllMovies(),
-                'cinemas'     => $this->scheduleService->getAllCinemas(),
+                'title'            => 'Edit Schedule',
+                'breadcrumbs'      => ['Schedules' => base_url('admin/schedules'), 'Edit' => '#'],
+                'header_actions'   => $headerActions,
+                'schedule'         => $schedule,
+                'movies'           => $this->scheduleService->getAllMovies(),
+                'cinemas'          => $this->scheduleService->getAllCinemas(),
                 'selectedCinemaId' => $selectedCinemaId,
-                'studios'     => $studios
+                'studios'          => $studios
             ]);
         } catch (\Exception $e) {
             return redirect()->to(base_url('admin/schedules'))->with('error', $e->getMessage());

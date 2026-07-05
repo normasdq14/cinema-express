@@ -55,3 +55,60 @@ Events::on('pre_system', static function (): void {
         }
     }
 });
+
+/*
+ * --------------------------------------------------------------------
+ * Domain Event Listeners
+ * --------------------------------------------------------------------
+ */
+
+Events::on('App\Events\BookingPaidEvent', function(\App\Events\BookingPaidEvent $event) {
+    $notificationService = new \App\Services\NotificationService();
+    $notificationService->dispatch(
+        'database',
+        'Booking Paid Successfully',
+        "Your booking {$event->bookingCode} has been paid via {$event->paymentMethod}.",
+        'success',
+        'high',
+        $event->customerId,
+        null,
+        null,
+        ['booking_id' => $event->bookingId, 'amount' => $event->totalAmount],
+        $event->transactionUuid
+    );
+});
+
+Events::on('App\Events\FoodOrderCreatedEvent', function(\App\Events\FoodOrderCreatedEvent $event) {
+    $notificationService = new \App\Services\NotificationService();
+    
+    // Notify Customer
+    $notificationService->dispatch(
+        'database',
+        'Food Order Created',
+        "Your food order {$event->orderNumber} is being processed.",
+        'info',
+        'normal',
+        $event->customerId,
+        null,
+        $event->cinemaId,
+        ['order_id' => $event->orderId],
+        $event->transactionUuid
+    );
+
+    // Notify Kitchen
+    $notificationService->dispatch(
+        'database',
+        'New Food Order',
+        "New food order {$event->orderNumber} needs preparation.",
+        'warning',
+        'high',
+        null,
+        'kitchen',
+        $event->cinemaId,
+        ['order_id' => $event->orderId],
+        $event->transactionUuid
+    );
+});
+
+// Register Staff Management Events
+\App\Events\StaffEvents::register();

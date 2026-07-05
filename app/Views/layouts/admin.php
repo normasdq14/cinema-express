@@ -41,7 +41,7 @@
     
     <?= $this->renderSection('head') ?>
 </head>
-<body class="bg-darker text-gray-200 font-sans antialiased overflow-hidden">
+<body class="bg-dark text-gray-200 font-sans antialiased overflow-hidden">
     
     <div class="flex h-screen w-full">
         <!-- Sidebar -->
@@ -54,7 +54,7 @@
             <?= $this->include('components/topbar') ?>
 
             <!-- Main Scrollable Content -->
-            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-dark p-6">
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-card p-6">
                 
                 <?= $this->include('components/breadcrumb') ?>
                 
@@ -87,14 +87,26 @@
             });
 
             // Profile Dropdown
-            $('#profile-btn').click(function() {
+            $('#profile-btn').click(function(e) {
+                e.stopPropagation();
+                $('#notif-dropdown').fadeOut(100);
                 $('#profile-dropdown').fadeToggle(100);
+            });
+            
+            // Notification Dropdown
+            $('#notif-btn').click(function(e) {
+                e.stopPropagation();
+                $('#profile-dropdown').fadeOut(100);
+                $('#notif-dropdown').fadeToggle(100);
             });
             
             // Hide dropdown when clicking outside
             $(document).click(function(event) {
                 if (!$(event.target).closest('#profile-btn, #profile-dropdown').length) {
                     $('#profile-dropdown').fadeOut(100);
+                }
+                if (!$(event.target).closest('#notif-btn, #notif-dropdown').length) {
+                    $('#notif-dropdown').fadeOut(100);
                 }
             });
         });

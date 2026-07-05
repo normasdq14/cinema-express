@@ -7,12 +7,12 @@
             <span class="w-10 h-10 bg-primary/20 text-primary rounded-xl flex items-center justify-center"><i class="fa-solid fa-cash-register"></i></span>
             Cashier POS
         </h1>
-        <p class="text-zinc-400 text-sm mt-1">Walk-in ticket sales — <?= date('l, d M Y') ?></p>
+        <p class="text-zinc-500 text-sm mt-1">Walk-in ticket sales — <?= date('l, d M Y') ?></p>
     </div>
     <form method="GET" class="flex gap-2 items-end">
         <div>
-            <label class="block text-xs font-medium text-zinc-400 mb-1">Cinema Location</label>
-            <select name="cinema_id" onchange="this.form.submit()" class="bg-zinc-900 border border-zinc-700 text-sm text-zinc-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-primary transition-colors min-w-[200px]">
+            <label class="block text-xs font-medium text-zinc-500 mb-1">Cinema Location</label>
+            <select name="cinema_id" onchange="this.form.submit()" class="bg-card border border-zinc-700 text-sm text-zinc-400 rounded-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-primary transition-colors min-w-[200px]">
                 <option value="">All Cinemas</option>
                 <?php foreach ($cinemas as $c): ?>
                     <option value="<?= $c->id ?>" <?= ($cinemaId ?? '') == $c->id ? 'selected' : '' ?>><?= esc($c->name) ?></option>
@@ -28,7 +28,7 @@
     <div class="bg-card border border-zinc-800 rounded-2xl p-16 text-center">
         <i class="fa-solid fa-film-simple text-5xl text-zinc-700 mb-4"></i>
         <h3 class="text-xl font-bold text-white mb-2">No Active Schedules Today</h3>
-        <p class="text-zinc-500">There are no showtimes available for today. Check the Schedule Manager to add new showtimes.</p>
+        <p class="text-zinc-600">There are no showtimes available for today. Check the Schedule Manager to add new showtimes.</p>
     </div>
 <?php else: ?>
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
@@ -38,19 +38,19 @@
             ?>
             <div class="bg-card border border-zinc-800 rounded-2xl overflow-hidden hover:border-zinc-600 transition-all group <?= $isPast ? 'opacity-50' : '' ?>">
                 <div class="flex gap-4 p-5">
-                    <div class="w-20 h-28 rounded-lg overflow-hidden bg-zinc-800 shrink-0">
+                    <div class="w-20 h-28 rounded-lg overflow-hidden bg-card shrink-0">
                         <img src="<?= base_url('uploads/posters/' . $sch->poster) ?>" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </div>
                     <div class="flex-1 min-w-0">
                         <h3 class="font-bold text-white truncate text-lg"><?= esc($sch->movie_title) ?></h3>
-                        <div class="text-sm text-zinc-400 space-y-1.5 mt-2">
+                        <div class="text-sm text-zinc-500 space-y-1.5 mt-2">
                             <p class="flex items-center gap-2"><i class="fa-solid fa-location-dot w-4 text-zinc-600"></i> <?= esc($sch->cinema_name) ?></p>
                             <p class="flex items-center gap-2"><i class="fa-solid fa-door-open w-4 text-zinc-600"></i> <?= esc($sch->studio_name) ?></p>
                             <p class="flex items-center gap-2"><i class="fa-solid fa-clock w-4 text-zinc-600"></i> <span class="text-white font-bold"><?= date('H:i', strtotime($sch->start_time)) ?></span> WIB</p>
                         </div>
                     </div>
                 </div>
-                <div class="border-t border-zinc-800 px-5 py-4 flex items-center justify-between bg-zinc-900/50">
+                <div class="border-t border-zinc-800 px-5 py-4 flex items-center justify-between bg-card/50">
                     <p class="text-primary font-bold text-lg">Rp <?= number_format($sch->price, 0, ',', '.') ?></p>
                     <?php if (!$isPast): ?>
                         <button type="button" onclick="openSeatModal(<?= $sch->id ?>, '<?= esc($sch->movie_title) ?>', '<?= date('H:i', strtotime($sch->start_time)) ?>', '<?= esc($sch->studio_name) ?>', <?= $sch->price ?>)"
@@ -72,41 +72,41 @@
     <div class="relative max-w-5xl mx-auto mt-8 h-[calc(100vh-4rem)] flex flex-col">
         <div class="bg-card border border-zinc-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden h-full">
             <!-- Modal Header -->
-            <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-900/70 shrink-0">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-card/70 shrink-0">
                 <div>
                     <h2 class="text-lg font-bold text-white" id="modal-title">Select Seats</h2>
-                    <p class="text-sm text-zinc-400" id="modal-subtitle"></p>
+                    <p class="text-sm text-zinc-500" id="modal-subtitle"></p>
                 </div>
-                <button onclick="closeSeatModal()" class="w-10 h-10 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-400 flex items-center justify-center transition-colors">
+                <button onclick="closeSeatModal()" class="w-10 h-10 rounded-full bg-card hover:bg-zinc-700 text-zinc-500 flex items-center justify-center transition-colors">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
             <!-- Modal Body -->
             <div class="flex-1 overflow-y-auto p-6" id="seat-container">
                 <div class="flex items-center justify-center h-full">
-                    <div class="text-center text-zinc-500">
+                    <div class="text-center text-zinc-600">
                         <i class="fa-solid fa-spinner fa-spin text-3xl mb-3"></i>
                         <p>Loading seats...</p>
                     </div>
                 </div>
             </div>
             <!-- Modal Footer: Payment -->
-            <div class="border-t border-zinc-800 px-6 py-4 bg-zinc-900/70 shrink-0" id="payment-section" style="display:none;">
+            <div class="border-t border-zinc-800 px-6 py-4 bg-card/70 shrink-0" id="payment-section" style="display:none;">
                 <div class="flex flex-col sm:flex-row items-center gap-4">
                     <div class="flex-1 flex items-center gap-6">
                         <div>
-                            <span class="text-xs text-zinc-500 uppercase tracking-wider font-bold">Seats</span>
+                            <span class="text-xs text-zinc-600 uppercase tracking-wider font-bold">Seats</span>
                             <p class="text-white font-bold text-lg" id="pos-seats-label">-</p>
                         </div>
                         <div>
-                            <span class="text-xs text-zinc-500 uppercase tracking-wider font-bold">Total</span>
+                            <span class="text-xs text-zinc-600 uppercase tracking-wider font-bold">Total</span>
                             <p class="text-primary font-bold text-xl" id="pos-total">Rp 0</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
                         <div>
-                            <label class="block text-xs text-zinc-500 font-bold uppercase tracking-wider mb-1">Cash Received</label>
-                            <input type="number" id="cash-received" min="0" placeholder="0" class="w-40 px-3 py-2.5 bg-zinc-800 border border-zinc-700 text-white text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary font-mono text-right">
+                            <label class="block text-xs text-zinc-600 font-bold uppercase tracking-wider mb-1">Cash Received</label>
+                            <input type="number" id="cash-received" min="0" placeholder="0" class="w-40 px-3 py-2.5 bg-card border border-zinc-700 text-white text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary font-mono text-right">
                         </div>
                         <button type="button" id="btn-process-payment" onclick="processPayment()" disabled
                                 class="bg-green-600 hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-2.5 px-6 rounded-xl transition-all mt-5 whitespace-nowrap">
@@ -128,15 +128,15 @@
                 <i class="fa-solid fa-check"></i>
             </div>
             <h2 class="text-2xl font-bold text-white mb-2">Payment Successful!</h2>
-            <p class="text-zinc-400 mb-2">Booking Code:</p>
-            <p class="text-xl font-mono font-bold text-white bg-zinc-800 px-4 py-2 rounded-lg inline-block mb-4" id="success-booking-code">-</p>
-            <div class="space-y-2 text-sm text-zinc-400 mb-6">
+            <p class="text-zinc-500 mb-2">Booking Code:</p>
+            <p class="text-xl font-mono font-bold text-white bg-card px-4 py-2 rounded-lg inline-block mb-4" id="success-booking-code">-</p>
+            <div class="space-y-2 text-sm text-zinc-500 mb-6">
                 <p>Total: <span class="text-white font-bold" id="success-total">-</span></p>
                 <p>Cash: <span class="text-white font-bold" id="success-cash">-</span></p>
                 <p class="text-xl">Change: <span class="text-green-400 font-bold" id="success-change">-</span></p>
             </div>
             <div class="flex gap-3">
-                <a id="btn-print-receipt" href="#" target="_blank" class="flex-1 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white font-medium py-3 rounded-xl transition-colors">
+                <a id="btn-print-receipt" href="#" target="_blank" class="flex-1 bg-card hover:bg-zinc-700 border border-zinc-700 text-white font-medium py-3 rounded-xl transition-colors">
                     <i class="fa-solid fa-print mr-2"></i> Print
                 </a>
                 <button onclick="closeSuccessAndRefresh()" class="flex-1 bg-primary hover:bg-red-700 text-white font-bold py-3 rounded-xl transition-all">
@@ -190,14 +190,14 @@
         const label = $(this).data('label');
 
         if ($(this).hasClass('bg-primary')) {
-            $(this).removeClass('bg-primary border-primary text-white').addClass('bg-zinc-800 border-zinc-600 text-zinc-300');
+            $(this).removeClass('bg-primary border-primary text-white').addClass('bg-card border-zinc-600 text-zinc-400');
             posSelectedSeats = posSelectedSeats.filter(s => s.id !== id);
         } else {
             if (posSelectedSeats.length >= 10) {
                 alert('Max 10 tickets per transaction.');
                 return;
             }
-            $(this).addClass('bg-primary border-primary text-white').removeClass('bg-zinc-800 border-zinc-600 text-zinc-300');
+            $(this).addClass('bg-primary border-primary text-white').removeClass('bg-card border-zinc-600 text-zinc-400');
             posSelectedSeats.push({id: id, label: label});
         }
         updatePosFooter();

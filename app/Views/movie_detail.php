@@ -1,141 +1,358 @@
-<!DOCTYPE html>
-<html lang="en" class="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= esc($movie->title) ?> - Cinema Express</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: { primary: '#E50914', dark: '#141414', darker: '#0a0a0a' }
-                }
-            }
-        }
-    </script>
-</head>
-<body class="bg-darker text-gray-200 font-sans antialiased">
-    <!-- Navbar -->
-    <nav class="border-b border-zinc-800 bg-black/80 backdrop-blur-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <a href="<?= base_url('/') ?>" class="flex items-center gap-2 hover:opacity-80 transition">
-                    <span class="w-8 h-8 rounded bg-primary text-white font-bold flex items-center justify-center shadow-[0_0_10px_rgba(229,9,20,0.5)]">CX</span>
-                    <span class="text-xl font-bold tracking-tight text-white">CINEMA<span class="text-primary">EXPRESS</span></span>
-                </a>
-                <div class="flex items-center gap-4">
-                    <?php if(session()->get('isLoggedIn')): ?>
-                        <a href="<?= base_url(hasRole('customer') ? 'profile' : 'admin/dashboard') ?>" class="text-zinc-300 hover:text-white transition">Dashboard</a>
-                        <a href="<?= base_url('logout') ?>" class="bg-zinc-800 hover:bg-zinc-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition">Logout</a>
-                    <?php else: ?>
-                        <a href="<?= base_url('login') ?>" class="text-zinc-300 hover:text-white transition">Sign In</a>
-                        <a href="<?= base_url('register') ?>" class="bg-primary hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-[0_0_15px_rgba(229,9,20,0.4)] transition">Register</a>
-                    <?php endif; ?>
-                </div>
-            </div>
-        </div>
-    </nav>
+<?= $this->extend('layouts/customer') ?>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <!-- Movie Header -->
-        <div class="flex flex-col md:flex-row gap-10 mb-16">
-            <div class="w-full md:w-1/3 lg:w-1/4 flex-shrink-0">
-                <div class="rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 shadow-2xl aspect-[2/3] relative">
-                    <?php if($movie->poster_url): ?>
-                        <img src="<?= base_url('uploads/posters/' . $movie->poster_url) ?>" alt="<?= esc($movie->title) ?>" class="w-full h-full object-cover">
+<?= $this->section('head') ?>
+<style>
+    @keyframes fadeUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    @keyframes scaleIn { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .anim-fade-up   { animation: fadeUp 0.7s ease-out both; }
+    .anim-scale-in  { animation: scaleIn 0.7s ease-out both; }
+    .anim-delay-1   { animation-delay: 0.1s; }
+    .anim-delay-2   { animation-delay: 0.22s; }
+    .anim-delay-3   { animation-delay: 0.35s; }
+    .anim-delay-4   { animation-delay: 0.48s; }
+    
+    .poster-glow {
+        box-shadow:
+            0 0 0 1px rgba(229,9,20,.25),
+            0 8px 32px rgba(229,9,20,.35),
+            0 32px 80px rgba(0,0,0,.8);
+    }
+    .badge-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: .07em;
+        text-transform: uppercase;
+    }
+    .meta-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #e4e4e7;
+    }
+    .bg-blur-poster {
+        background-size: cover;
+        background-position: center top;
+        filter: blur(30px) brightness(0.35) saturate(1.5);
+        transform: scale(1.15);
+    }
+    .divider-glow {
+        height: 1px;
+        background: linear-gradient(to right, transparent, rgba(229,9,20,.5), transparent);
+    }
+    .trailer-wrapper {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(0,0,0,.7), 0 0 0 1px rgba(229,9,20,.2);
+    }
+</style>
+<?= $this->endSection() ?>
+
+<?= $this->section('full_width_content') ?>
+<!-- ═══════════════════════════════════════════════════════════
+     CINEMATIC HERO
+═══════════════════════════════════════════════════════════ -->
+<div class="relative w-full overflow-hidden bg-black" style="min-height: 560px;">
+    
+    <!-- Blurred background poster -->
+    <?php if(!empty($movie->poster_url)): ?>
+    <div class="absolute inset-0 z-0">
+        <?php $posterSrc = filter_var($movie->poster_url, FILTER_VALIDATE_URL) ? $movie->poster_url : base_url('uploads/posters/' . $movie->poster_url); ?>
+        <div class="absolute inset-0 bg-blur-poster" style="background-image: url('<?= $posterSrc ?>');"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+    </div>
+    <?php else: ?>
+    <div class="absolute inset-0 bg-gradient-to-br from-zinc-950 to-black z-0"></div>
+    <?php endif; ?>
+    
+    <!-- Hero content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col lg:flex-row gap-12 items-start">
+
+            <!-- Poster -->
+            <div class="w-56 md:w-64 lg:w-72 flex-shrink-0 anim-scale-in anim-delay-1 mx-auto lg:mx-0">
+                <div class="rounded-2xl overflow-hidden aspect-[2/3] poster-glow">
+                    <?php if(!empty($movie->poster_url)): ?>
+                        <?php $posterSrc = filter_var($movie->poster_url, FILTER_VALIDATE_URL) ? $movie->poster_url : base_url('uploads/posters/' . $movie->poster_url); ?>
+                        <img src="<?= $posterSrc ?>" alt="<?= esc($movie->title) ?>" class="w-full h-full object-cover" loading="lazy">
                     <?php else: ?>
-                        <div class="flex items-center justify-center h-full text-zinc-600">No Poster</div>
+                        <div class="w-full h-full bg-zinc-900 flex items-center justify-center border border-zinc-800">
+                            <i class="fa-solid fa-film text-4xl text-zinc-700"></i>
+                        </div>
                     <?php endif; ?>
                 </div>
             </div>
-            
-            <div class="flex-grow pt-4">
-                <div class="flex items-center gap-3 mb-4">
-                    <span class="bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"><?= ucfirst(str_replace('_', ' ', $movie->status)) ?></span>
+
+            <!-- Info -->
+            <div class="flex-grow">
+                <!-- Status badge -->
+                <div class="anim-fade-up anim-delay-1 mb-4">
+                    <?php if(strtolower($movie->status) === 'now_playing'): ?>
+                        <span class="badge-pill bg-primary/20 text-primary border border-primary/40">
+                            <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                            Sedang Tayang
+                        </span>
+                    <?php else: ?>
+                        <span class="badge-pill bg-zinc-800 text-zinc-300 border border-zinc-700">
+                            Segera Tayang
+                        </span>
+                    <?php endif; ?>
                 </div>
-                <h1 class="text-4xl md:text-5xl font-bold text-white mb-4"><?= esc($movie->title) ?></h1>
+
+                <!-- Title -->
+                <h1 class="anim-fade-up anim-delay-2 text-4xl md:text-5xl lg:text-6xl font-black text-white mb-5 leading-tight tracking-tight drop-shadow-xl">
+                    <?= esc($movie->title) ?>
+                </h1>
+
+                <!-- Meta chips -->
+                <div class="anim-fade-up anim-delay-2 flex flex-wrap gap-3 mb-7">
+                    <span class="meta-chip">
+                        <i class="fa-regular fa-clock text-primary"></i>
+                        <?= esc($movie->duration) ?> min
+                    </span>
+                    <?php if(isset($movie->release_date) && $movie->release_date): ?>
+                    <span class="meta-chip">
+                        <i class="fa-solid fa-calendar text-primary"></i>
+                        <?= date('d M Y', strtotime($movie->release_date)) ?>
+                    </span>
+                    <?php endif; ?>
+                    <?php if(isset($movie->rating) && $movie->rating): ?>
+                    <span class="meta-chip">
+                        <i class="fa-solid fa-star text-primary"></i>
+                        <?= esc($movie->rating) ?>
+                    </span>
+                    <?php endif; ?>
+                </div>
+
+                <!-- Watchlist Button -->
+                <div class="anim-fade-up anim-delay-2 mb-8">
+                    <button type="button" onclick="toggleWatchlist(<?= $movie->id ?>)" id="watchlistBtn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-medium transition-colors <?= $inWatchlist ? 'bg-red-500/10 text-red-500 hover:bg-red-500/20' : 'bg-card border border-zinc-700 text-zinc-300 hover:bg-zinc-800 hover:text-white' ?>">
+                        <i class="<?= $inWatchlist ? 'fa-solid' : 'fa-regular' ?> fa-heart"></i>
+                        <span id="watchlistText"><?= $inWatchlist ? 'Hapus dari Watchlist' : 'Tambah ke Watchlist' ?></span>
+                    </button>
+                </div>
+
+                <!-- Crew info -->
+                <?php if(isset($movie->director) && $movie->director || isset($movie->actors) && $movie->actors): ?>
+                <div class="anim-fade-up anim-delay-3 space-y-3 mb-8">
+                    <?php if(isset($movie->director) && $movie->director): ?>
+                    <div class="flex items-start gap-3">
+                        <span class="text-zinc-600 text-sm font-medium w-20 shrink-0 pt-0.5">Sutradara</span>
+                        <span class="text-white font-semibold text-sm"><?= esc($movie->director) ?></span>
+                    </div>
+                    <?php endif; ?>
+                    
+                    <?php if(isset($movie->actors) && $movie->actors): ?>
+                    <div class="flex items-start gap-3">
+                        <span class="text-zinc-600 text-sm font-medium w-20 shrink-0 pt-0.5">Pemeran</span>
+                        <div class="flex flex-wrap gap-2">
+                            <?php foreach(explode(',', $movie->actors) as $actor): ?>
+                            <span class="text-xs font-medium text-zinc-400 bg-card/80 border border-zinc-700 px-3 py-1 rounded-full">
+                                <?= esc(trim($actor)) ?>
+                            </span>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                    <?php endif; ?>
+                </div>
+                <?php endif; ?>
                 
-                <div class="flex flex-wrap items-center text-zinc-400 gap-6 mb-8 text-sm md:text-base">
-                    <span class="flex items-center"><i class="fa-regular fa-clock mr-2"></i> <?= esc($movie->duration) ?> Minutes</span>
-                    <span class="flex items-center"><i class="fa-solid fa-calendar mr-2"></i> Release: <?= date('d M Y', strtotime($movie->created_at)) ?></span>
-                </div>
-
-                <div class="mb-8">
-                    <h3 class="text-xl font-bold text-white mb-3">Synopsis</h3>
-                    <p class="text-zinc-400 leading-relaxed text-lg max-w-3xl">
-                        <?= nl2br(esc($movie->description)) ?: 'No description available for this movie.' ?>
+                <!-- Synopsis -->
+                <?php if($movie->description): ?>
+                <div class="anim-fade-up anim-delay-4">
+                    <h3 class="text-xs font-bold text-zinc-600 uppercase tracking-widest mb-3">Sinopsis</h3>
+                    <p class="text-zinc-400 leading-relaxed text-base max-w-2xl">
+                        <?= esc($movie->description) ?>
                     </p>
                 </div>
-                
-                <?php if($movie->trailer_url): ?>
-                <a href="<?= esc($movie->trailer_url) ?>" target="_blank" class="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-white bg-zinc-800 rounded-lg hover:bg-zinc-700 transition border border-zinc-700">
-                    <i class="fa-brands fa-youtube text-red-500 mr-2 text-lg"></i> Watch Trailer
-                </a>
                 <?php endif; ?>
+                
             </div>
-        </div>
-
-        <!-- Schedules Section -->
-        <div>
-            <div class="flex items-end justify-between mb-8 border-b border-zinc-800 pb-4">
-                <div>
-                    <h2 class="text-3xl font-bold text-white">Schedules for Today</h2>
-                    <p class="text-zinc-400 mt-1"><?= date('l, d F Y') ?></p>
-                </div>
-            </div>
-
-            <?php if(empty($cinemas)): ?>
-                <div class="py-16 text-center border border-zinc-800 rounded-2xl bg-zinc-900/50">
-                    <i class="fa-solid fa-calendar-xmark text-4xl text-zinc-600 mb-4"></i>
-                    <h3 class="text-xl font-medium text-white mb-2">No Schedules Available</h3>
-                    <p class="text-zinc-400">There are no shows scheduled for this movie today.</p>
-                </div>
-            <?php else: ?>
-                <div class="space-y-8">
-                    <?php foreach($cinemas as $cinemaName => $cinemaSchedules): ?>
-                        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
-                            <div class="flex items-center gap-3 mb-6 pb-4 border-b border-zinc-800">
-                                <i class="fa-solid fa-building text-primary text-xl"></i>
-                                <h3 class="text-xl font-bold text-white"><?= esc($cinemaName) ?></h3>
-                            </div>
-                            
-                            <div class="flex flex-wrap gap-4">
-                                <?php foreach($cinemaSchedules as $sch): ?>
-                                    <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 min-w-[140px] hover:border-primary transition group">
-                                        <div class="text-center mb-3">
-                                            <div class="text-lg font-bold text-white group-hover:text-primary transition"><?= date('H:i', strtotime($sch->start_time)) ?></div>
-                                            <div class="text-xs text-zinc-500"><?= esc($sch->studio_type) ?></div>
-                                        </div>
-                                        
-                                        <?php if(session()->get('isLoggedIn')): ?>
-                                            <a href="<?= base_url('customer/booking/seat-selection/' . $sch->id) ?>" class="block w-full py-2 bg-primary/10 text-primary text-center rounded text-sm font-medium hover:bg-primary hover:text-white transition">
-                                                Buy Ticket
-                                            </a>
-                                        <?php else: ?>
-                                            <a href="<?= base_url('login') ?>" class="block w-full py-2 bg-zinc-800 text-zinc-300 text-center rounded text-sm font-medium hover:bg-zinc-700 transition">
-                                                Login to Buy
-                                            </a>
-                                        <?php endif; ?>
-                                    </div>
-                                <?php endforeach; ?>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
         </div>
     </div>
+</div>
 
-    <!-- Footer -->
-    <footer class="border-t border-zinc-800 bg-black py-12 mt-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p class="text-zinc-500 text-sm">© <?= date('Y') ?> Cinema Express. All rights reserved.</p>
+<!-- Gradient bridge from hero to content -->
+<div class="h-16 bg-gradient-to-b from-black to-transparent -mt-1 pointer-events-none" style="background: linear-gradient(to bottom, #000, transparent);"></div>
+
+<?php 
+    $embedUrl = '';
+    if ($movie->trailer_url) {
+        if (preg_match('/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i', $movie->trailer_url, $matches)) {
+            if (isset($matches[1]) && strlen($matches[1]) == 11) {
+                $embedUrl = 'https://www.youtube.com/embed/' . $matches[1] . '?rel=0&modestbranding=1&color=red';
+            }
+        }
+    }
+?>
+
+<?php if($embedUrl): ?>
+<!-- ═══════════════════════════════════════════════════════════
+     TRAILER
+═══════════════════════════════════════════════════════════ -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="flex items-center gap-4 mb-6">
+        <i class="fa-solid fa-play text-primary"></i>
+        <h2 class="text-2xl font-bold text-white">Trailer Resmi</h2>
+        <div class="flex-1 divider-glow"></div>
+    </div>
+    <div class="trailer-wrapper aspect-video w-full max-w-4xl">
+        <iframe src="<?= $embedUrl ?>" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+</div>
+<?php endif; ?>
+
+<?= $this->endSection() ?>
+
+
+<?= $this->section('content') ?>
+
+<?php if ($movie->status === 'coming_soon'): ?>
+<div class="mt-8 mb-16">
+    <div class="bg-blue-900/10 border border-blue-900/50 rounded-3xl p-12 text-center shadow-2xl relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-600/10 to-transparent pointer-events-none"></div>
+        <div class="w-20 h-20 bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-6 border border-blue-800/50 relative z-10">
+            <i class="fa-solid fa-hourglass-half text-3xl text-blue-400"></i>
         </div>
-    </footer>
-</body>
-</html>
+        <h2 class="text-3xl font-black text-white mb-3 relative z-10">Segera Tayang</h2>
+        <p class="text-blue-200/60 max-w-md mx-auto text-lg relative z-10">Tiket untuk film ini belum tersedia. Pantau terus pembaruannya!</p>
+    </div>
+</div>
+<?php else: ?>
+<div class="mt-8 mb-16">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+        <div class="flex items-center gap-4">
+            <h2 class="text-2xl font-bold text-white">Jadwal Tersedia</h2>
+            <div class="hidden sm:block w-32 divider-glow"></div>
+        </div>
+        
+        <!-- Date Selector -->
+        <?php if(!empty($availableDates)): ?>
+        <div class="flex gap-2 overflow-x-auto pb-2 w-full sm:w-auto hide-scrollbar">
+            <?php foreach($availableDates as $date): ?>
+                <?php $isActive = ($date === $selectedDate); ?>
+                <a href="?date=<?= $date ?>" class="shrink-0 px-4 py-2 rounded-xl text-sm font-bold border <?= $isActive ? 'bg-primary border-primary text-white shadow-lg shadow-primary/20' : 'bg-card border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-white' ?> transition-all">
+                    <?= date('D, d M', strtotime($date)) ?>
+                </a>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+    </div>
+    
+    <?php if(empty($cinemas)): ?>
+        <div class="bg-card border border-zinc-800 rounded-2xl p-10 text-center text-zinc-500 shadow-xl">
+            <div class="w-16 h-16 bg-zinc-900 rounded-full flex items-center justify-center mx-auto mb-4 border border-zinc-800">
+                <i class="fa-solid fa-calendar-xmark text-2xl"></i>
+            </div>
+            <p class="text-lg">Tidak ada jadwal tersedia pada <strong class="text-zinc-300"><?= date('d M Y', strtotime($selectedDate ?? date('Y-m-d'))) ?></strong>.</p>
+            <p class="text-sm mt-1">Silakan coba pilih tanggal lain.</p>
+        </div>
+    <?php else: ?>
+        <div class="space-y-6">
+            <?php foreach($cinemas as $cinemaName => $cinemaSchedules): ?>
+                <div class="bg-card/50 backdrop-blur-sm border border-zinc-800 rounded-2xl overflow-hidden shadow-lg">
+                    <div class="px-6 py-4 bg-zinc-900/50 border-b border-zinc-800 flex items-center gap-3">
+                        <i class="fa-solid fa-location-dot text-primary"></i>
+                        <h3 class="font-bold text-white text-lg"><?= esc($cinemaName) ?></h3>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                            <?php foreach($cinemaSchedules as $schedule): ?>
+                                <?php 
+                                    $scheduleTime = strtotime($selectedDate . ' ' . $schedule->start_time);
+                                    $isMissed = $scheduleTime < time();
+                                ?>
+                                <?php if ($isMissed): ?>
+                                    <div class="group block border border-zinc-800/50 rounded-xl p-3 text-center bg-card/20 opacity-50 cursor-not-allowed relative overflow-hidden">
+                                        <p class="text-xl font-black text-zinc-600 mb-1 relative z-10">
+                                            <?= date('H:i', strtotime($schedule->start_time)) ?>
+                                        </p>
+                                        <p class="text-xs text-zinc-700 font-medium relative z-10"><?= esc($schedule->studio_name) ?> (<?= esc($schedule->studio_type) ?>)</p>
+                                        <p class="text-[10px] uppercase text-zinc-600 font-bold mt-2 relative z-10 tracking-widest">Berakhir</p>
+                                    </div>
+                                <?php else: ?>
+                                    <a href="<?= base_url('customer/booking/seat-selection/' . $schedule->id) ?>" class="group block border border-zinc-700 hover:border-primary rounded-xl p-3 text-center transition-all hover:shadow-lg hover:shadow-primary/20 bg-card hover:bg-zinc-800 relative overflow-hidden">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                        <p class="text-xl font-black text-white group-hover:text-primary transition-colors mb-1 relative z-10">
+                                            <?= date('H:i', strtotime($schedule->start_time)) ?>
+                                        </p>
+                                        <p class="text-xs text-zinc-400 font-medium relative z-10"><?= esc($schedule->studio_name) ?> (<?= esc($schedule->studio_type) ?>)</p>
+                                        <p class="text-xs text-primary font-bold mt-2 relative z-10">Rp <?= number_format($schedule->price, 0, ',', '.') ?></p>
+                                    </a>
+                                <?php endif; ?>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+</div>
+<?php endif; ?>
+
+<style>
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+
+<?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<script>
+    function toggleWatchlist(movieId) {
+        // Prevent action if not logged in
+        <?php if (!session('isLoggedIn')): ?>
+            window.location.href = '<?= base_url('login') ?>';
+            return;
+        <?php endif; ?>
+
+        const btn = $('#watchlistBtn');
+        const textSpan = $('#watchlistText');
+        const icon = btn.find('i');
+
+        // Disable button during request
+        btn.prop('disabled', true);
+
+        $.post('<?= base_url("customer/watchlist/toggle") ?>', {
+            <?= csrf_token() ?>: '<?= csrf_hash() ?>',
+            movie_id: movieId
+        }, function(response) {
+            if (response.status === 'success') {
+                if (response.action === 'added') {
+                    btn.removeClass('bg-card border-zinc-700 text-zinc-300 hover:bg-zinc-800 hover:text-white')
+                       .addClass('bg-red-500/10 text-red-500 hover:bg-red-500/20');
+                    icon.removeClass('fa-regular').addClass('fa-solid');
+                    textSpan.text('Hapus dari Watchlist');
+                } else {
+                    btn.removeClass('bg-red-500/10 text-red-500 hover:bg-red-500/20')
+                       .addClass('bg-card border border-zinc-700 text-zinc-300 hover:bg-zinc-800 hover:text-white');
+                    icon.removeClass('fa-solid').addClass('fa-regular');
+                    textSpan.text('Tambah ke Watchlist');
+                }
+            } else {
+                alert(response.message || 'An error occurred.');
+            }
+        }).fail(function(xhr) {
+            if (xhr.status === 401) {
+                window.location.href = '<?= base_url('login') ?>';
+            } else {
+                alert('Failed to update watchlist. Please try again.');
+            }
+        }).always(function() {
+            btn.prop('disabled', false);
+        });
+    }
+</script>
+<?= $this->endSection() ?>

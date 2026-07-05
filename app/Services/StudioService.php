@@ -38,12 +38,44 @@ class StudioService extends BaseService
 
     public function createStudio(array $data): int
     {
-        return $this->studioRepo->create([
+        $studioId = $this->studioRepo->create([
             'cinema_id' => $data['cinema_id'],
             'name'      => $data['name'],
             'type'      => $data['type'],
             'capacity'  => $data['capacity'],
         ]);
+
+        // Auto-Generate Seats Layout (Default: 10 per row)
+        $capacity = (int) $data['capacity'];
+        $seatsPerRow = 10;
+        
+        $fullRows = floor($capacity / $seatsPerRow);
+        $remainder = $capacity % $seatsPerRow;
+        
+        $rowsConfig = [];
+        $currentRowChar = 'A';
+        
+        for ($i = 0; $i < $fullRows; $i++) {
+            $rowsConfig[$currentRowChar] = [
+                'cols' => $seatsPerRow,
+                'type' => 'regular'
+            ];
+            $currentRowChar++;
+        }
+        
+        if ($remainder > 0) {
+            $rowsConfig[$currentRowChar] = [
+                'cols' => $remainder,
+                'type' => 'regular'
+            ];
+        }
+        
+        if (!empty($rowsConfig)) {
+            $seatService = new SeatService();
+            $seatService->generateSeats($studioId, $rowsConfig);
+        }
+
+        return $studioId;
     }
 
     public function updateStudio(int $id, array $data): bool

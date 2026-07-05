@@ -44,10 +44,14 @@ class MovieService extends BaseService
         $movieData = [
             'title'       => $data['title'],
             'description' => $data['description'] ?? null,
+            'director'    => $data['director'] ?? null,
+            'actors'      => $data['actors'] ?? null,
             'duration'    => (int) $data['duration'],
             'poster_url'  => $data['poster_url'] ?? null,
             'trailer_url' => $data['trailer_url'] ?? null,
+            'rating'      => $data['rating'] ?? null,
             'status'      => $data['status'],
+            'cinema_id'   => $data['cinema_id'] ?? null,
         ];
 
         $movieId = $this->movieRepo->create($movieData);
@@ -69,8 +73,11 @@ class MovieService extends BaseService
         $movieData = [
             'title'       => $data['title'],
             'description' => $data['description'] ?? null,
+            'director'    => $data['director'] ?? null,
+            'actors'      => $data['actors'] ?? null,
             'duration'    => (int) $data['duration'],
             'trailer_url' => $data['trailer_url'] ?? null,
+            'rating'      => $data['rating'] ?? null,
             'status'      => $data['status'],
         ];
 
@@ -118,7 +125,7 @@ class MovieService extends BaseService
         $newName = $file->getRandomName();
         $file->move($uploadPath, $newName);
 
-        return base_url('uploads/posters/' . $newName);
+        return $newName;
     }
 
     /**

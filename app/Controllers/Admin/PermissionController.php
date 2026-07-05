@@ -17,7 +17,11 @@ class PermissionController extends BaseController
     public function index()
     {
         $permissions = $this->permissionService->getAllPermissions();
-        return view('admin/permissions/index', ['permissions' => $permissions]);
+        return view('admin/permissions/index', [
+            'permissions' => $permissions,
+            'title' => 'Manage Permissions',
+            'breadcrumbs' => ['Permissions' => '#']
+        ]);
     }
 
     public function store()

@@ -1,46 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Manage Roles</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-zinc-100 p-8">
-    <div class="max-w-6xl mx-auto bg-white p-6 rounded shadow">
-        <div class="flex justify-between items-center mb-6">
-            <h1 class="text-2xl font-bold">Manage Roles</h1>
-            <a href="<?= base_url('admin/roles/create') ?>" class="bg-blue-600 text-white px-4 py-2 rounded">Create New Role</a>
-        </div>
+<?= $this->extend('layouts/admin') ?>
+<?= $this->section('content') ?>
 
-        <?php if (session()->getFlashdata('success')) : ?>
-            <div class="bg-green-100 text-green-700 p-3 mb-4 rounded"><?= session()->getFlashdata('success') ?></div>
-        <?php endif; ?>
-        <?php if (session()->getFlashdata('error')) : ?>
-            <div class="bg-red-100 text-red-700 p-3 mb-4 rounded"><?= session()->getFlashdata('error') ?></div>
-        <?php endif; ?>
+<?= $this->include('components/alert') ?>
 
-        <table class="w-full border-collapse">
-            <thead>
-                <tr class="bg-zinc-200">
-                    <th class="border p-2 text-left">ID</th>
-                    <th class="border p-2 text-left">Role Name</th>
-                    <th class="border p-2 text-left">Actions</th>
+<div class="bg-card border border-zinc-800 rounded-xl overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm text-zinc-400">
+            <thead class="text-xs uppercase bg-zinc-800/50 text-zinc-300">
+                <tr>
+                    <th scope="col" class="px-6 py-4 font-medium">ID</th>
+                    <th scope="col" class="px-6 py-4 font-medium">Role Name</th>
+                    <th scope="col" class="px-6 py-4 font-medium text-right">Actions</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="divide-y divide-zinc-800">
                 <?php foreach ($roles as $role): ?>
-                <tr>
-                    <td class="border p-2"><?= $role->id ?></td>
-                    <td class="border p-2"><?= esc($role->name) ?></td>
-                    <td class="border p-2">
-                        <a href="<?= base_url('admin/roles/edit/' . $role->id) ?>" class="text-blue-600 hover:underline">Edit & Permissions</a>
-                        |
-                        <a href="<?= base_url('admin/roles/delete/' . $role->id) ?>" class="text-red-600 hover:underline" onclick="return confirm('Delete this role?')">Delete</a>
+                <tr class="hover:bg-zinc-800/30 transition-colors">
+                    <td class="px-6 py-4 whitespace-nowrap">#<?= $role->id ?></td>
+                    <td class="px-6 py-4 whitespace-nowrap font-medium text-white"><?= esc($role->name) ?></td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right">
+                        <div class="flex items-center justify-end gap-3">
+                            <a href="<?= base_url('admin/roles/edit/' . $role->id) ?>" class="text-blue-500 hover:text-blue-400 transition-colors" title="Edit Role & Permissions">
+                                <i class="fa-solid fa-pen"></i>
+                            </a>
+                            <?php if(!in_array($role->name, ['super_admin', 'owner'])): ?>
+                            <a href="<?= base_url('admin/roles/delete/' . $role->id) ?>" class="text-red-500 hover:text-red-400 transition-colors" onclick="return confirm('Are you sure you want to delete this role?')" title="Delete Role">
+                                <i class="fa-solid fa-trash"></i>
+                            </a>
+                            <?php endif; ?>
+                        </div>
                     </td>
                 </tr>
                 <?php endforeach; ?>
+                <?php if(empty($roles)): ?>
+                <tr>
+                    <td colspan="3" class="px-6 py-8 text-center text-zinc-500">
+                        No roles found.
+                    </td>
+                </tr>
+                <?php endif; ?>
             </tbody>
         </table>
     </div>
-</body>
-</html>
+</div>
+
+<?= $this->endSection() ?>

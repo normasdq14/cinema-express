@@ -16,10 +16,17 @@ class GenreController extends BaseController
 
     public function index()
     {
+        $headerActions = '
+            <a href="'.base_url('admin/movies').'" class="inline-flex items-center gap-2 bg-card hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+                <i class="fa-solid fa-arrow-left"></i> Back to Movies
+            </a>
+        ';
+
         return view('admin/genres/index', [
-            'title'       => 'Genre Management',
-            'breadcrumbs' => ['Movies' => base_url('admin/movies'), 'Genres' => '#'],
-            'genres'      => $this->movieService->getAllGenres(),
+            'title'          => 'Genre Management',
+            'breadcrumbs'    => ['Movies' => base_url('admin/movies'), 'Genres' => '#'],
+            'header_actions' => $headerActions,
+            'genres'         => $this->movieService->getAllGenres(),
         ]);
     }
 

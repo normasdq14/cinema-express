@@ -19,23 +19,36 @@ class AuditLogService extends BaseService
      *
      * Usage: AuditLogService::log('create', 'movies', 'Created movie: Avengers');
      */
-    public static function log(string $action, string $module, string $description, $oldData = null, $newData = null): void
+    public static function log(
+        string $action, 
+        string $module, 
+        string $description, 
+        $oldData = null, 
+        $newData = null,
+        string $severity = 'info',
+        ?string $referenceId = null,
+        ?string $correlationId = null
+    ): void
     {
         try {
             $session = session();
             $request = service('request');
 
             $data = [
-                'user_id'    => $session->get('user_id') ?? 0,
-                'user_name'  => $session->get('user_name') ?? 'System',
-                'action'     => $action,
-                'module'     => $module,
-                'description'=> $description,
-                'ip_address' => $request->getIPAddress(),
-                'user_agent' => $request->getUserAgent()->getAgentString(),
-                'old_data'   => $oldData ? json_encode($oldData) : null,
-                'new_data'   => $newData ? json_encode($newData) : null,
-                'created_at' => date('Y-m-d H:i:s'),
+                'correlation_id' => $correlationId,
+                'user_id'        => $session->get('user_id') ?: null,
+                'action'         => $action,
+                'module'         => $module,
+                'ip_address'     => $request->getIPAddress(),
+                'user_agent'     => $request->getUserAgent() ? $request->getUserAgent()->getAgentString() : 'Unknown',
+                'request_url'    => (string) $request->getUri(),
+                'severity'       => $severity,
+                'reference_id'   => $referenceId,
+                'cinema_id'      => \App\Services\UserScopeService::getActiveScope()['cinema_id'] ?? null,
+                'department'     => $session->get('department'),
+                'old_values'     => $oldData ? json_encode($oldData) : null,
+                'new_values'     => $newData ? json_encode($newData) : null,
+                'created_at'     => date('Y-m-d H:i:s'),
             ];
 
             $db = \Config\Database::connect();

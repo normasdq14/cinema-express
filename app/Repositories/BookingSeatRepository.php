@@ -19,9 +19,9 @@ class BookingSeatRepository extends BaseRepository
         $builder->select('booking_seats.seat_id');
         $builder->join('bookings', 'bookings.id = booking_seats.booking_id');
         $builder->where('bookings.schedule_id', $scheduleId);
-        // Exclude cancelled or expired bookings
-        $builder->whereNotIn('bookings.status', ['cancelled', 'expired']);
-        $builder->where('bookings.deleted_at IS NULL');
+        // Exclude cancelled, expired, or rejected bookings
+        $builder->whereNotIn('bookings.status', ['cancelled', 'expired', 'rejected']);
+        $builder->where('bookings.deleted_at', null);
         
         $results = $builder->get()->getResult();
         return array_column($results, 'seat_id');

@@ -37,8 +37,46 @@ class MidtransService extends BaseService
                 'first_name' => $booking->user_name ?? 'Customer',
                 'email'      => $booking->user_email ?? 'customer@example.com',
             ],
-            // Optional: Item details
+            'callbacks' => [
+                'finish' => base_url('customer/booking/receipt/' . $booking->booking_code)
+            ]
         ];
+
+        try {
+            return \Midtrans\Snap::getSnapToken($params);
+        } catch (\Exception $e) {
+            log_message('error', 'Midtrans Error: ' . $e->getMessage());
+            return null;
+        }
+    }
+
+    public function generateSnapTokenForFood($order)
+    {
+        if (!class_exists('\Midtrans\Snap')) {
+            return null;
+        }
+
+        $params = [
+            'transaction_details' => [
+                'order_id'     => $order->order_number,
+                'gross_amount' => (int) $order->total_amount,
+            ],
+            'customer_details' => [
+                'first_name' => $order->name ?? 'Customer',
+                'email'      => $order->email ?? 'customer@example.com',
+            ],
+            'callbacks' => [
+                'finish' => base_url('food/success/' . $order->order_number)
+            ]
+        ];
+
+        // Midtrans Sandbox QRIS Simulator often throws 'QR inputted unparsable' if item_details are provided.
+        // Since item_details are optional for QRIS/GoPay, we omit them to ensure the simulator works flawlessly.
+        /*
+        if (isset($order->item_details) && is_array($order->item_details)) {
+            $params['item_details'] = $order->item_details;
+        }
+        */
 
         try {
             return \Midtrans\Snap::getSnapToken($params);

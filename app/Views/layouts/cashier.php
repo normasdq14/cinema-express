@@ -27,16 +27,16 @@
     
     <?= $this->renderSection('head') ?>
 </head>
-<body class="bg-darker text-gray-200 font-sans antialiased h-screen flex flex-col">
+<body class="bg-dark text-gray-200 font-sans antialiased h-screen flex flex-col">
     
     <!-- Minimal Topbar -->
-    <header class="bg-dark border-b border-zinc-800 px-6 py-4 flex justify-between items-center shrink-0 shadow-md">
+    <header class="bg-card border-b border-zinc-800 px-6 py-4 flex justify-between items-center shrink-0 shadow-md">
         <div class="flex items-center space-x-3">
             <div class="w-8 h-8 rounded bg-primary flex items-center justify-center font-bold text-white">CX</div>
             <h1 class="text-xl font-bold text-white hidden sm:block">Cashier Station</h1>
         </div>
         <div class="flex items-center space-x-4">
-            <span class="text-sm text-zinc-400">Kasir: <span class="font-semibold text-white"><?= session('userName') ?></span></span>
+            <span class="text-sm text-zinc-500">Kasir: <span class="font-semibold text-white"><?= session('userName') ?></span></span>
             <a href="<?= base_url('logout') ?>" class="text-red-500 hover:text-red-400"><i class="fa-solid fa-power-off"></i></a>
         </div>
     </header>

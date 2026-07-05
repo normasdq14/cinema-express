@@ -18,7 +18,8 @@ class UserModel extends Model
         'name',
         'phone',
         'membership_level_id',
-        'status'
+        'status',
+        'account_status'
     ];
 
     protected $useTimestamps = true;

@@ -13,7 +13,7 @@ class CinemaModel extends Model
     protected $useSoftDeletes   = true;
 
     protected $allowedFields    = [
-        'name', 'address', 'city_id'
+        'name', 'address', 'city_id', 'owner_user_id', 'registration_id'
     ];
 
     protected $useTimestamps = true;

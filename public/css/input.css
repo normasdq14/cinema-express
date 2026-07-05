@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@source "../../app/Views/**/*.php";
+@source "../../public/js/**/*.js";
+@source "../../public/assets/js/**/*.js";
+
+@theme {
+  --color-primary: #E50914;  /* Netflix Red */
+  --color-light: #e5e5e5;
+  --color-lighter: #ffffff;
+  --color-dark: #141414;    /* Netflix Background */
+  --color-darker: #000000;
+  --color-card: #1F1F1F;   /* Card Background */
+}

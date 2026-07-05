@@ -28,6 +28,7 @@ class Filters extends BaseConfig
         'guest'         => \App\Filters\GuestFilter::class,
         'role'          => \App\Filters\RoleFilter::class,
         'permission'    => \App\Filters\PermissionFilter::class,
+        'owner'         => \App\Filters\OwnerFilter::class,
     ];
 
     /**

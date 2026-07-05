@@ -9,7 +9,7 @@ use Endroid\QrCode\QrCode;
 use Endroid\QrCode\Label\Label;
 use Endroid\QrCode\Logo\Logo;
 use Endroid\QrCode\RoundBlockSizeMode\RoundBlockSizeModeMargin;
-use Endroid\QrCode\Writer\PngWriter;
+use Endroid\QrCode\Writer\SvgWriter;
 
 class QrcodeService extends BaseService
 {
@@ -21,7 +21,7 @@ class QrcodeService extends BaseService
      */
     public function generateBase64QrCode(string $data): string
     {
-        $writer = new PngWriter();
+        $writer = new SvgWriter();
 
         // Create QR code
         $qrCode = QrCode::create($data)

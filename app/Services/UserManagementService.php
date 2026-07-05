@@ -140,6 +140,11 @@ class UserManagementService extends BaseService
         return $this->membershipModel->findAll();
     }
 
+    public function updateMembership(int $userId, int $membershipLevelId): bool
+    {
+        return $this->userRepo->updateMembership($userId, $membershipLevelId);
+    }
+
     // Profile update (self)
     public function updateProfile(int $userId, array $data): bool
     {

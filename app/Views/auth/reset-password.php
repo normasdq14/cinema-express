@@ -19,11 +19,11 @@
         }
     </script>
 </head>
-<body class="bg-dark text-white font-sans antialiased flex items-center justify-center min-h-screen">
-    <div class="w-full max-w-md p-8 space-y-8 bg-zinc-900 rounded-xl shadow-2xl border border-zinc-800">
+<body class="bg-card text-white font-sans antialiased flex items-center justify-center min-h-screen">
+    <div class="w-full max-w-md p-8 space-y-8 bg-card rounded-xl shadow-2xl border border-zinc-800">
         <div class="text-center">
             <h1 class="text-3xl font-bold text-primary tracking-tight">Cinema Express</h1>
-            <p class="mt-2 text-sm text-zinc-400">Set your new password</p>
+            <p class="mt-2 text-sm text-zinc-500">Set your new password</p>
         </div>
 
         <?php if (session()->getFlashdata('error')) : ?>
@@ -38,15 +38,15 @@
             
             <div class="space-y-4">
                 <div>
-                    <label for="password" class="block text-sm font-medium text-zinc-300">New Password</label>
-                    <input id="password" name="password" type="password" required class="mt-1 block w-full px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-md text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="Min 8 characters">
+                    <label for="password" class="block text-sm font-medium text-zinc-400">New Password</label>
+                    <input id="password" name="password" type="password" required class="mt-1 block w-full px-3 py-2 bg-card border border-zinc-700 rounded-md text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="Min 8 characters">
                     <?php if (session('errors.password')) : ?>
                         <p class="text-red-500 text-xs mt-1"><?= session('errors.password') ?></p>
                     <?php endif; ?>
                 </div>
                 <div>
-                    <label for="confirm_password" class="block text-sm font-medium text-zinc-300">Confirm Password</label>
-                    <input id="confirm_password" name="confirm_password" type="password" required class="mt-1 block w-full px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-md text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="Repeat password">
+                    <label for="confirm_password" class="block text-sm font-medium text-zinc-400">Confirm Password</label>
+                    <input id="confirm_password" name="confirm_password" type="password" required class="mt-1 block w-full px-3 py-2 bg-card border border-zinc-700 rounded-md text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors" placeholder="Repeat password">
                     <?php if (session('errors.confirm_password')) : ?>
                         <p class="text-red-500 text-xs mt-1"><?= session('errors.confirm_password') ?></p>
                     <?php endif; ?>

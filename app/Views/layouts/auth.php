@@ -30,7 +30,7 @@
     </script>
     <?= $this->renderSection('head') ?>
 </head>
-<body class="bg-dark text-gray-200 font-sans antialiased flex items-center justify-center min-h-screen relative overflow-hidden">
+<body class="bg-card text-gray-200 font-sans antialiased flex items-center justify-center min-h-screen relative overflow-hidden">
     
     <!-- Background Decoration -->
     <div class="absolute inset-0 z-0 opacity-20">
@@ -39,10 +39,10 @@
     </div>
 
     <!-- Auth Card container -->
-    <div class="z-10 w-full max-w-md p-8 m-4 bg-zinc-900/90 backdrop-blur-sm rounded-2xl shadow-2xl border border-zinc-800">
+    <div class="z-10 w-full max-w-md p-8 m-4 bg-card/90 backdrop-blur-sm rounded-2xl shadow-2xl border border-zinc-800">
         <div class="text-center mb-8">
             <h1 class="text-3xl font-bold text-primary tracking-tight">Cinema Express</h1>
-            <p class="mt-2 text-sm text-zinc-400"><?= $this->renderSection('subtitle') ?></p>
+            <p class="mt-2 text-sm text-zinc-500"><?= $this->renderSection('subtitle') ?></p>
         </div>
 
         <?= $this->include('components/alert') ?>

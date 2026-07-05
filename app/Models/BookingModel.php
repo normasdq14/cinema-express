@@ -13,9 +13,9 @@ class BookingModel extends Model
     protected $useSoftDeletes   = true;
 
     protected $allowedFields    = [
-        'user_id', 'schedule_id', 'voucher_id', 'booking_code',
+        'transaction_uuid', 'user_id', 'schedule_id', 'voucher_id', 'booking_code',
         'total_tickets', 'total_price', 'discount_amount', 'final_amount',
-        'total_amount', 'status'
+        'total_amount', 'status', 'snap_token', 'midtrans_transaction_id'
     ];
 
     protected $useTimestamps = true;
@@ -27,6 +27,6 @@ class BookingModel extends Model
         'user_id'         => 'required|integer',
         'schedule_id'     => 'required|integer',
         'booking_code'    => 'required|is_unique[bookings.booking_code]',
-        'status'          => 'required|in_list[pending,paid,cancelled,expired]',
+        'status'          => 'required|in_list[pending,paid,approved,rejected,cancelled,expired]',
     ];
 }
