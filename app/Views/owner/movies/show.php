@@ -4,42 +4,6 @@
 <?php
 $statusMap = [
     'now_playing' => ['label' => 'Now Playing', 'class' => 'bg-green-500/10 text-green-400 border-green-500/20'],
-    'coming_soon' => ['label' => 'Coming Soon', 'class' => 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20'],
-    'archived'    => ['label' => 'Archived',    'class' => 'bg-zinc-500/10 text-zinc-600 border-zinc-500/20'],
-];
-$s = $statusMap[$movie->status] ?? ['label' => $movie->status, 'class' => 'bg-card text-zinc-500 border-zinc-700'];
-?>
-
-<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-    <div>
-        <h1 class="text-2xl font-bold text-white">Movie Detail</h1>
-        <nav class="text-sm text-zinc-600 mt-1">
-            <i class="fa-solid fa-house mr-1"></i>
-            <a href="<?= base_url('owner/dashboard') ?>" class="hover:text-white">Dashboard</a>
-            <i class="fa-solid fa-chevron-right text-xs mx-2"></i>
-            <a href="<?= base_url('owner/movies') ?>" class="hover:text-white">Movies</a>
-            <i class="fa-solid fa-chevron-right text-xs mx-2"></i>
-            <span class="text-zinc-500 font-medium truncate max-w-xs"><?= esc($movie->title) ?></span>
-        </nav>
-    </div>
-    <div class="flex gap-2">
-        <?php if (can('movies.edit')): ?>
-        <a href="<?= base_url('owner/movies/edit/'.$movie->id) ?>"
-           class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
-            <i class="fa-solid fa-pen"></i> Edit
-        </a>
-        <?php endif; ?>
-        <a href="<?= base_url('owner/movies') ?>"
-           class="inline-flex items-center gap-2 bg-card hover:bg-card border border-zinc-700 text-zinc-500 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
-            <i class="fa-solid fa-arrow-left"></i> Back
-        </a>
-    </div>
-</div>
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <!-- Poster -->
-    <div class="bg-card/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-zinc-800 rounded-xl overflow-hidden">
-        <?php if ($movie->poster_url): ?>
-            <img src="<?= filter_var($movie->poster_url, FILTER_VALIDATE_URL) ? esc($movie->poster_url) : base_url('uploads/posters/' . $movie->poster_url) ?>" alt="<?= esc($movie->title) ?>" class="w-full object-cover">
         <?php else: ?>
             <div class="aspect-[2/3] bg-card flex items-center justify-center text-zinc-700">
                 <i class="fa-solid fa-film text-6xl"></i>

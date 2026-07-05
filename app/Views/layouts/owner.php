@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cinema Express - Admin Dashboard</title>
+    <title>Cinema Express - Owner Panel</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome -->
@@ -11,42 +11,39 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <script src="<?= base_url('assets/js/tailwind.config.js') ?>"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#E50914',
+                        dark: '#141414',
+                        darker: '#0a0a0a',
+                        card: '#1e1e1e',
+                    }
+                }
+            }
+        }
+    </script>
     
     <style>
         /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        ::-webkit-scrollbar-track { background: #141414; }
+        ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #52525b; }
         .transition-width { transition: width 0.3s ease; }
-        
-        @keyframes drift {
-            0% { transform: translate(0px, 0px) scale(1); }
-            33% { transform: translate(40px, -60px) scale(1.1); }
-            66% { transform: translate(-30px, 30px) scale(0.9); }
-            100% { transform: translate(0px, 0px) scale(1); }
-        }
-        @keyframes drift-reverse {
-            0% { transform: translate(0px, 0px) scale(1); }
-            33% { transform: translate(-50px, 40px) scale(1.15); }
-            66% { transform: translate(40px, -20px) scale(0.85); }
-            100% { transform: translate(0px, 0px) scale(1); }
-        }
-        .animate-drift { animation: drift 5s infinite alternate ease-in-out; }
-        .animate-drift-slow { animation: drift-reverse 6s infinite alternate ease-in-out; }
-        .animate-drift-fast { animation: drift 4s infinite alternate ease-in-out; }
     </style>
     
     <?= $this->renderSection('head') ?>
 </head>
-<body class="bg-card text-white font-sans antialiased overflow-hidden relative">
+<body class="bg-dark text-gray-200 font-sans antialiased overflow-hidden">
     
-    <!-- Background Overlay (Minimalist Light) -->
-    <!-- Background -->
-    <div class="fixed inset-0 bg-card z-0 pointer-events-none"></div>
-
-    <div class="flex h-screen w-full relative z-10">
+    <div class="flex h-screen w-full">
         <!-- Sidebar -->
         <?= $this->include('components/owner_sidebar') ?>
 
@@ -57,9 +54,14 @@
             <?= $this->include('components/topbar') ?>
 
             <!-- Main Scrollable Content -->
-            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-transparent p-6">
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-card p-6">
                 
-                <?= $this->include('components/breadcrumb') ?>
+                <?php
+                ob_start();
+                $this->renderSection('header_actions');
+                $headerActions = ob_get_clean();
+                ?>
+                <?= $this->include('components/breadcrumb', ['header_actions' => $headerActions]) ?>
                 
                 <?= $this->include('components/alert') ?>
 
@@ -90,14 +92,26 @@
             });
 
             // Profile Dropdown
-            $('#profile-btn').click(function() {
+            $('#profile-btn').click(function(e) {
+                e.stopPropagation();
+                $('#notif-dropdown').fadeOut(100);
                 $('#profile-dropdown').fadeToggle(100);
+            });
+            
+            // Notification Dropdown
+            $('#notif-btn').click(function(e) {
+                e.stopPropagation();
+                $('#profile-dropdown').fadeOut(100);
+                $('#notif-dropdown').fadeToggle(100);
             });
             
             // Hide dropdown when clicking outside
             $(document).click(function(event) {
                 if (!$(event.target).closest('#profile-btn, #profile-dropdown').length) {
                     $('#profile-dropdown').fadeOut(100);
+                }
+                if (!$(event.target).closest('#notif-btn, #notif-dropdown').length) {
+                    $('#notif-dropdown').fadeOut(100);
                 }
             });
         });

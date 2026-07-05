@@ -34,9 +34,9 @@
         background: #18181b; color: #a1a1aa; border: 1px solid #27272a;
         transition: all 0.2s;
     }
-    .pagination li a:hover { background: #d4af37; color: #000; border-color: #d4af37; }
+    .pagination li a:hover { background: #E50914; color: #fff; border-color: #E50914; }
     .pagination li.active a, .pagination li.active span {
-        background: rgba(212, 175, 55, 0.1); color: #d4af37; border-color: rgba(212, 175, 55, 0.3);
+        background: rgba(229, 9, 20, 0.1); color: #E50914; border-color: rgba(229, 9, 20, 0.3);
     }
 </style>
 
@@ -109,8 +109,8 @@
                         </select>
                     </div>
 
-                    <button type="submit" class="w-full bg-primary hover:bg-yellow-400 text-black font-bold py-3 rounded-xl transition-colors">
-                        Terapkan Filter
+                    <button type="submit" class="w-full bg-primary hover:bg-red-700 text-white font-bold py-3 rounded-xl transition-colors shadow-[0_4px_12px_rgba(229,9,20,0.2)] hover:shadow-[0_4px_16px_rgba(229,9,20,0.4)] transition-all">
+                        <i class="fa-solid fa-magnifying-glass mr-2"></i>Terapkan Filter
                     </button>
                 </form>
             </div>

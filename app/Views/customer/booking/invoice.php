@@ -106,9 +106,9 @@
         <button onclick="window.print()" class="bg-card hover:bg-zinc-700 text-white font-bold py-3 px-8 rounded-xl transition-all shadow-lg mr-4">
             <i class="fa-solid fa-print mr-2"></i> Cetak Tiket
         </button>
-        <button class="bg-primary hover:bg-red-700 text-white font-bold py-3 px-8 rounded-xl transition-all shadow-lg">
+        <a href="<?= base_url('customer/booking/print-tickets/' . $booking->booking_code . '?format=pdf') ?>" class="inline-block bg-primary hover:bg-red-700 text-white font-bold py-3 px-8 rounded-xl transition-all shadow-lg">
             <i class="fa-solid fa-download mr-2"></i> Unduh PDF
-        </button>
+        </a>
     </div>
 
 </div>

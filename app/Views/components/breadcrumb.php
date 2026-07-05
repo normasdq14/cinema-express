@@ -32,6 +32,10 @@
         <div class="flex gap-2">
             <?= $header_actions ?>
         </div>
+    <?php elseif ($this->renderSection('header_actions')): ?>
+        <div class="flex gap-2">
+            <?= $this->renderSection('header_actions') ?>
+        </div>
     <?php endif; ?>
 </div>
 <?php endif; ?>

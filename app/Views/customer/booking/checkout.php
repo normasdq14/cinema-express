@@ -153,6 +153,8 @@
 <script>
     const basePrice = <?= $totalPrice ?>;
 
+    let currentVoucherDiscount = 0;
+
     $('#btn-apply-voucher').click(function() {
         const code = $('#voucher-input').val().trim();
         const msgEl = $('#voucher-msg');
@@ -175,14 +177,17 @@
                     msgEl.removeClass('text-zinc-500 text-red-400').addClass('text-green-400').text('Voucer berhasil digunakan!');
                     
                     const disc = res.data.discount_amount;
-                    const final = res.data.final_price;
                     
+                    // Store discount amount and update display
+                    currentVoucherDiscount = disc;
                     $('#discount-amount').text(disc.toLocaleString('id-ID'));
-                    $('#final-price').text(final.toLocaleString('id-ID'));
                     $('#discount-row').removeClass('hidden');
                     $('#input-voucher-code').val(code);
                     $('#voucher-input').prop('readonly', true).addClass('bg-card text-zinc-600');
                     $('#btn-apply-voucher').prop('disabled', true).addClass('opacity-50');
+                    
+                    // Recalculate total including F&B and delivery fee
+                    calculateTotal();
                 } else {
                     msgEl.removeClass('text-zinc-500 text-green-400').addClass('text-red-400').text(res.message);
                     resetVoucher();
@@ -196,7 +201,9 @@
     });
 
     function resetVoucher() {
+        currentVoucherDiscount = 0;
         $('#discount-row').addClass('hidden');
+        $('#discount-amount').text('0');
         $('#input-voucher-code').val('');
         calculateTotal();
     }
@@ -256,10 +263,6 @@
             totalItems += item.qty;
         }
 
-        let discountStr = $('#discount-amount').text().replace(/\./g, '');
-        let currentDiscount = parseFloat(discountStr) || 0;
-
-        let total = basePrice;
         let currentDeliveryFee = 0;
         
         if (totalItems > 0) {
@@ -272,7 +275,7 @@
             $('#delivery-fee-row').addClass('hidden');
         }
 
-        total = basePrice + fbTotal + currentDeliveryFee - currentDiscount;
+        let total = basePrice + fbTotal + currentDeliveryFee - currentVoucherDiscount;
         $('#final-price').text(total.toLocaleString('id-ID'));
     }
 

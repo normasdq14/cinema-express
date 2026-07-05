@@ -333,7 +333,7 @@ $routes->group('', ['namespace' => 'App\Controllers\Customer', 'filter' => 'auth
 
     // Booking Routes
     $routes->get('customer/booking/seat-selection/(:num)', 'BookingController::seatSelection/$1');
-    $routes->post('customer/booking/checkout', 'BookingController::checkout');
+    $routes->match(['GET', 'POST'], 'customer/booking/checkout-process', 'BookingController::checkout');
     $routes->post('customer/booking/process', 'BookingController::processCheckout');
     $routes->get('customer/booking/payment/(:segment)', 'BookingController::payment/$1');
     $routes->get('booking/payment/(:segment)', 'BookingController::payment/$1');

@@ -39,7 +39,7 @@
     <div class="flex items-end justify-between mb-10">
         <div>
             <h2 class="text-3xl font-bold text-white">Sedang Tayang</h2>
-            <p class="text-zinc-500 mt-2">Saksikan film-film *blockbuster* terbaru di bioskop kami</p>
+            <p class="text-zinc-500 mt-2">Saksikan film-film blockbuster terbaru di bioskop kami</p>
         </div>
     </div>
 
@@ -94,7 +94,7 @@
 
     <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
         <?php foreach($comingSoon as $movie): ?>
-            <div class="group relative rounded-2xl overflow-hidden bg-card border border-zinc-800 transition-transform duration-300 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(59,130,246,0.2)]">
+            <div class="group relative rounded-2xl overflow-hidden bg-card border border-zinc-800 transition-transform duration-300 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(0,0,0,0.4)]">
                 <!-- Poster -->
                 <div class="aspect-[2/3] w-full bg-card relative">
                     <?php if(!empty($movie->poster_url)): ?>
@@ -106,7 +106,7 @@
                     
                     <!-- Overlay -->
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                        <a href="<?= base_url('movie/' . $movie->id) ?>" class="w-full py-2 bg-blue-600 text-white text-center rounded-lg font-medium shadow-lg hover:bg-blue-500 transition">Lihat Detail</a>
+                        <a href="<?= base_url('movie/' . $movie->id) ?>" class="w-full py-2 bg-zinc-700 hover:bg-zinc-600 text-white text-center rounded-lg font-medium shadow-lg transition">Lihat Detail</a>
                     </div>
                 </div>
                 
@@ -114,7 +114,7 @@
                 <div class="p-4">
                     <div class="flex justify-between items-start mb-2">
                         <h3 class="text-lg font-bold text-white leading-tight truncate mr-2"><?= esc($movie->title) ?></h3>
-                        <span class="bg-blue-500/20 text-blue-400 text-xs font-bold px-2 py-1 rounded border border-blue-500/30 whitespace-nowrap">Segera Tayang</span>
+                        <span class="bg-zinc-700/50 text-zinc-400 text-xs font-bold px-2 py-1 rounded border border-zinc-600/50 whitespace-nowrap">Segera</span>
                     </div>
                     <div class="flex items-center text-sm text-zinc-500">
                         <span><i class="fa-regular fa-clock mr-1"></i> <?= esc($movie->duration_minutes ?? $movie->duration) ?> min</span>

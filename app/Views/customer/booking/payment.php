@@ -44,7 +44,6 @@
             <?php endif; ?>
             <?php if($booking->discount_amount > 0): ?>
             <div class="flex justify-between text-green-400">
-            <div class="flex justify-between text-green-400">
                 <span>Diskon</span>
                 <span>- Rp <?= number_format($booking->discount_amount, 0, ',', '.') ?></span>
             </div>

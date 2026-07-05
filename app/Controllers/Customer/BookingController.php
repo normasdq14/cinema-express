@@ -42,6 +42,8 @@ class BookingController extends BaseController
         $scheduleId = $this->request->getPost('schedule_id');
         $seatIdsStr = $this->request->getPost('selected_seats'); // e.g. "12,13,14"
 
+        log_message('error', 'Checkout Method: ' . $this->request->getMethod() . ' | Schedule ID: ' . ($scheduleId ?? 'null') . ' | Seats: ' . ($seatIdsStr ?? 'null'));
+
         if (!$scheduleId || empty($seatIdsStr)) {
             return redirect()->to(base_url('/'))->with('error', 'Please select at least one seat.');
         }
@@ -185,7 +187,8 @@ class BookingController extends BaseController
             // Redirect to success/payment page
             return redirect()->to(base_url('customer/booking/payment/' . $bookingCode))->with('success', 'Booking created successfully!');
         } catch (\Exception $e) {
-            return redirect()->back()->withInput()->with('error', $e->getMessage());
+            log_message('error', 'Booking Process Exception: ' . $e->getMessage() . "\n" . $e->getTraceAsString());
+            return redirect()->to(base_url('customer/booking/seat-selection/' . $scheduleId))->with('error', $e->getMessage());
         }
     }
 

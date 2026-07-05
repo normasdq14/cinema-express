@@ -1,12 +1,55 @@
 <?= $this->extend('layouts/customer') ?>
-<?= $this->section('title') ?>Promotions & Vouchers<?= $this->endSection() ?>
+<?= $this->section('title') ?>Promosi & Voucer<?= $this->endSection() ?>
+
+<?= $this->section('head') ?>
+<meta name="description" content="Dapatkan penawaran terbaik untuk tiket film Anda di Cinema Express. Promo eksklusif dan voucer diskon tersedia!">
+<meta property="og:title" content="Promosi & Voucer — Cinema Express">
+<meta property="og:description" content="Temukan promosi dan voucer eksklusif Cinema Express untuk pengalaman menonton yang lebih hemat.">
+<meta property="og:type" content="website">
+<?= $this->endSection() ?>
+
+<?= $this->section('full_width_content') ?>
+<!-- Page Hero -->
+<div class="relative bg-black border-b border-zinc-800 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none"></div>
+    <div class="absolute top-0 right-0 w-80 h-80 bg-primary rounded-full filter blur-[150px] opacity-10 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
+        <div class="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-6">
+            <i class="fa-solid fa-tags"></i>
+            Penawaran Spesial
+        </div>
+        <h1 class="text-4xl md:text-5xl font-black text-white mb-4 tracking-tight">
+            Promosi & <span class="text-transparent bg-clip-text bg-primary">Voucer</span>
+        </h1>
+        <p class="text-zinc-500 text-lg max-w-2xl">
+            Dapatkan penawaran terbaik untuk tiket film Anda. Jangan lewatkan promo eksklusif dan voucer diskon spesial!
+        </p>
+        <?php if (!empty($promotions) || !empty($vouchers)): ?>
+        <div class="mt-8 flex flex-wrap items-center gap-6">
+            <?php if (!empty($promotions)): ?>
+            <div class="flex items-center gap-2 text-sm text-zinc-500">
+                <div class="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center">
+                    <i class="fa-solid fa-ticket text-primary text-xs"></i>
+                </div>
+                <span><strong class="text-white"><?= count($promotions) ?></strong> Promosi Aktif</span>
+            </div>
+            <?php endif; ?>
+            <?php if (!empty($vouchers)): ?>
+            <div class="flex items-center gap-2 text-sm text-zinc-500">
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+                    <i class="fa-solid fa-percent text-emerald-400 text-xs"></i>
+                </div>
+                <span><strong class="text-white"><?= count($vouchers) ?></strong> Voucer Tersedia</span>
+            </div>
+            <?php endif; ?>
+        </div>
+        <?php endif; ?>
+    </div>
+</div>
+<?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
-<div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-16">
-        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Promosi Saat Ini</h1>
-        <p class="text-xl text-zinc-600 max-w-2xl mx-auto">Dapatkan penawaran terbaik untuk tiket film Anda. Jangan lewatkan penawaran eksklusif ini!</p>
-    </div>
+<div class="max-w-7xl mx-auto py-12">
 
     <?php if (empty($promotions) && empty($vouchers)): ?>
         <div class="text-center py-20 bg-card border border-zinc-800 rounded-2xl">

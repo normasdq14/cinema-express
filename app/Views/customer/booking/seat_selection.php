@@ -116,7 +116,7 @@
                     </div>
                 </div>
 
-                <form action="<?= base_url('customer/booking/checkout') ?>" method="POST" id="checkout-form">
+                <form action="<?= base_url('customer/booking/checkout-process') ?>" method="POST" id="checkout-form">
                     <?= csrf_field() ?>
                     <input type="hidden" name="schedule_id" value="<?= $schedule->id ?>">
                     <input type="hidden" name="selected_seats" id="input-selected-seats" value="">

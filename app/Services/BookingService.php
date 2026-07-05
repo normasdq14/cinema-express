@@ -85,6 +85,11 @@ class BookingService extends BaseService
 
             // Prevent booking schedules that have already passed their end time
             $scheduleEndDateTime = $schedule->show_date . ' ' . $schedule->end_time;
+            if (strtotime($schedule->end_time) < strtotime($schedule->start_time)) {
+                // Crosses midnight, so end time is on the next day
+                $scheduleEndDateTime = date('Y-m-d', strtotime($schedule->show_date . ' +1 day')) . ' ' . $schedule->end_time;
+            }
+            
             if (strtotime($scheduleEndDateTime) <= time()) {
                 throw new \Exception("This schedule has already finished.");
             }

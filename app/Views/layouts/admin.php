@@ -56,7 +56,12 @@
             <!-- Main Scrollable Content -->
             <main class="flex-1 overflow-x-hidden overflow-y-auto bg-card p-6">
                 
-                <?= $this->include('components/breadcrumb') ?>
+                <?php
+                ob_start();
+                $this->renderSection('header_actions');
+                $headerActions = ob_get_clean();
+                ?>
+                <?= $this->include('components/breadcrumb', ['header_actions' => $headerActions]) ?>
                 
                 <?= $this->include('components/alert') ?>
 

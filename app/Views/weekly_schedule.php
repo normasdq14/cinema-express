@@ -24,7 +24,7 @@
     .day-section:nth-child(7) { animation-delay: 0.47s; }
 
     .schedule-row { transition: background 0.18s, box-shadow 0.18s; }
-    .schedule-row:hover { background: rgba(212,175,55,0.06); box-shadow: inset 3px 0 0 #d4af37; }
+    .schedule-row:hover { background: rgba(229,9,20,0.05); box-shadow: inset 3px 0 0 #E50914; }
 
     .time-badge {
         display: inline-flex;
@@ -35,9 +35,9 @@
         font-size: 0.78rem;
         font-weight: 700;
         font-variant-numeric: tabular-nums;
-        background: rgba(212,175,55,0.1);
-        color: #d4af37;
-        border: 1px solid rgba(212,175,55,0.2);
+        background: rgba(229,9,20,0.1);
+        color: #E50914;
+        border: 1px solid rgba(229,9,20,0.25);
         white-space: nowrap;
     }
     .day-header {

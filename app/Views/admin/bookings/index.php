@@ -1,10 +1,6 @@
 <?= $this->extend('layouts/admin') ?>
 <?= $this->section('title') ?>Booking Management<?= $this->endSection() ?>
 
-<?= $this->section('content') ?>
-
-
-
 <?php
 // Build query string for export (preserving current filters)
 $exportQuery = http_build_query(array_filter([
@@ -30,6 +26,8 @@ $pdfUrl = base_url('admin/bookings/export-pdf') . ($exportQuery ? '?' . $exportQ
         </a>
     </div>
 <?php $this->endSection() ?>
+
+<?= $this->section('content') ?>
 
 <div class="bg-card/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-zinc-800 rounded-2xl shadow-sm overflow-hidden mb-8">
     <div class="p-5 border-b border-zinc-800 bg-card/50">

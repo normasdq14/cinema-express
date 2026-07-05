@@ -14,69 +14,121 @@
             
             <!-- Dashboard -->
             <li>
-                <a href="<?= base_url('owner/dashboard') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/dashboard') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-600 hover:bg-card hover:text-white' ?> transition-colors">
+                <a href="<?= base_url('owner/dashboard') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/dashboard') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-500 hover:bg-card hover:text-white' ?> transition-colors">
                     <i class="fa-solid fa-gauge w-6 text-center"></i>
                     <span class="ml-3">Dashboard</span>
                 </a>
             </li>
 
-            <!-- My Cinema -->
+            <!-- Bioskop Saya -->
             <li class="pt-4 pb-1">
-                <span class="px-4 text-xs font-semibold text-zinc-600 uppercase tracking-wider">My Cinema</span>
+                <span class="px-4 text-xs font-semibold text-zinc-600 uppercase tracking-wider">Bioskop Saya</span>
             </li>
 
             <li>
-                <a href="<?= base_url('owner/studios') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/studios*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-600 hover:bg-card hover:text-white' ?> transition-colors">
+                <a href="<?= base_url('owner/cinemas') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/cinemas*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-500 hover:bg-card hover:text-white' ?> transition-colors">
+                    <i class="fa-solid fa-building w-6 text-center"></i>
+                    <span class="ml-3">Bioskop</span>
+                </a>
+            </li>
+            <li>
+                <a href="<?= base_url('owner/studios') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/studios*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-500 hover:bg-card hover:text-white' ?> transition-colors">
                     <i class="fa-solid fa-door-open w-6 text-center"></i>
-                    <span class="ml-3">Studios</span>
+                    <span class="ml-3">Studio</span>
                 </a>
             </li>
             <li>
-                <a href="<?= base_url('owner/staff') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/staff*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-600 hover:bg-card hover:text-white' ?> transition-colors">
+                <a href="<?= base_url('owner/staff') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/staff*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-500 hover:bg-card hover:text-white' ?> transition-colors">
                     <i class="fa-solid fa-user-tie w-6 text-center"></i>
-                    <span class="ml-3">Manage Staff</span>
+                    <span class="ml-3">Kelola Staf</span>
                 </a>
             </li>
 
-            <!-- Movies Management -->
+            <!-- Katalog -->
             <li class="pt-4 pb-1">
-                <span class="px-4 text-xs font-semibold text-zinc-600 uppercase tracking-wider">Catalog</span>
+                <span class="px-4 text-xs font-semibold text-zinc-600 uppercase tracking-wider">Katalog</span>
             </li>
             <li>
-                <a href="<?= base_url('owner/movies') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/movies*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-600 hover:bg-card hover:text-white' ?> transition-colors">
+                <a href="<?= base_url('owner/movies') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/movies*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-500 hover:bg-card hover:text-white' ?> transition-colors">
                     <i class="fa-solid fa-film w-6 text-center"></i>
-                    <span class="ml-3">Movies</span>
+                    <span class="ml-3">Film</span>
                 </a>
             </li>
             <li>
-                <a href="<?= base_url('owner/schedules') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/schedules*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-600 hover:bg-card hover:text-white' ?> transition-colors">
+                <a href="<?= base_url('owner/schedules') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/schedules*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-500 hover:bg-card hover:text-white' ?> transition-colors">
                     <i class="fa-regular fa-calendar-alt w-6 text-center"></i>
-                    <span class="ml-3">Schedules</span>
+                    <span class="ml-3">Jadwal Tayang</span>
                 </a>
             </li>
 
-            <!-- Bookings & Vouchers -->
+            <!-- Makanan & Minuman -->
             <li class="pt-4 pb-1">
-                <span class="px-4 text-xs font-semibold text-zinc-600 uppercase tracking-wider">Transactions</span>
+                <span class="px-4 text-xs font-semibold text-zinc-600 uppercase tracking-wider">Makanan & Minuman</span>
             </li>
             <li>
-                <a href="<?= base_url('owner/vouchers') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/vouchers*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-600 hover:bg-card hover:text-white' ?> transition-colors">
+                <a href="<?= base_url('owner/food-orders') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/food-orders*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-500 hover:bg-card hover:text-white' ?> transition-colors">
+                    <i class="fa-solid fa-burger w-6 text-center"></i>
+                    <span class="ml-3">Pesanan M&M</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" class="submenu-toggle flex items-center justify-between px-4 py-3 rounded-lg text-zinc-500 hover:bg-card hover:text-white transition-colors">
+                    <div class="flex items-center">
+                        <i class="fa-solid fa-utensils w-6 text-center"></i>
+                        <span class="ml-3">Menu M&M</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                </a>
+                <ul class="submenu hidden mt-1 space-y-1 px-2">
+                    <li><a href="<?= base_url('owner/food-items') ?>" class="block px-4 py-2 rounded-lg text-sm text-zinc-500 hover:text-white hover:bg-card">Item Makanan</a></li>
+                    <li><a href="<?= base_url('owner/food-categories') ?>" class="block px-4 py-2 rounded-lg text-sm text-zinc-500 hover:text-white hover:bg-card">Kategori Makanan</a></li>
+                    <li><a href="<?= base_url('owner/food-inventory') ?>" class="block px-4 py-2 rounded-lg text-sm text-zinc-500 hover:text-white hover:bg-card">Manajemen Inventaris</a></li>
+                </ul>
+            </li>
+
+            <!-- Transaksi -->
+            <li class="pt-4 pb-1">
+                <span class="px-4 text-xs font-semibold text-zinc-600 uppercase tracking-wider">Transaksi</span>
+            </li>
+            <li>
+                <a href="<?= base_url('owner/bookings') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/bookings*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-500 hover:bg-card hover:text-white' ?> transition-colors">
                     <i class="fa-solid fa-ticket w-6 text-center"></i>
-                    <span class="ml-3">Vouchers</span>
+                    <span class="ml-3">Pesanan Tiket</span>
+                </a>
+            </li>
+            <li>
+                <a href="<?= base_url('owner/vouchers') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/vouchers*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-500 hover:bg-card hover:text-white' ?> transition-colors">
+                    <i class="fa-solid fa-tags w-6 text-center"></i>
+                    <span class="ml-3">Voucer</span>
+                </a>
+            </li>
+            <li>
+                <a href="<?= base_url('owner/promotions') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/promotions*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-500 hover:bg-card hover:text-white' ?> transition-colors">
+                    <i class="fa-solid fa-bullhorn w-6 text-center"></i>
+                    <span class="ml-3">Promosi</span>
                 </a>
             </li>
 
-
-
-
-            <!-- System -->
+            <!-- Administrasi -->
             <li class="pt-4 pb-1">
-                <span class="px-4 text-xs font-semibold text-zinc-600 uppercase tracking-wider">System</span>
+                <span class="px-4 text-xs font-semibold text-zinc-600 uppercase tracking-wider">Administrasi</span>
             </li>
             <li>
-                <a href="<?= base_url('owner/audit-logs') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/audit-logs*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-600 hover:bg-card hover:text-white' ?> transition-colors">
+                <a href="<?= base_url('owner/users') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/users*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-500 hover:bg-card hover:text-white' ?> transition-colors">
+                    <i class="fa-solid fa-users w-6 text-center"></i>
+                    <span class="ml-3">Pengguna</span>
+                </a>
+            </li>
+            <li>
+                <a href="<?= base_url('owner/roles') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/roles*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-500 hover:bg-card hover:text-white' ?> transition-colors">
+                    <i class="fa-solid fa-shield-halved w-6 text-center"></i>
+                    <span class="ml-3">Peran & Akses</span>
+                </a>
+            </li>
+            <li>
+                <a href="<?= base_url('owner/audit-logs') ?>" class="flex items-center px-4 py-3 rounded-lg <?= url_is('owner/audit-logs*') ? 'bg-primary/10 text-primary font-medium' : 'text-zinc-500 hover:bg-card hover:text-white' ?> transition-colors">
                     <i class="fa-solid fa-clock-rotate-left w-6 text-center"></i>
-                    <span class="ml-3">Audit Logs</span>
+                    <span class="ml-3">Catatan Audit</span>
                 </a>
             </li>
             

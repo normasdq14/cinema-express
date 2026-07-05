@@ -4,13 +4,13 @@
 <?php $this->section('header_actions') ?>
     <?php if (can('users.edit')): ?>
     <a href="<?= base_url('owner/users/edit/'.$user->id) ?>"
-       class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
+       class="inline-flex items-center gap-2 bg-zinc-700 hover:bg-zinc-600 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
         <i class="fa-solid fa-pen"></i> Edit
     </a>
     <?php endif; ?>
     <a href="<?= base_url('owner/users') ?>"
        class="inline-flex items-center gap-2 bg-card hover:bg-card border border-zinc-700 text-zinc-500 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
-        <i class="fa-solid fa-arrow-left"></i> Back
+        <i class="fa-solid fa-arrow-left"></i> Kembali
     </a>
 <?php $this->endSection() ?>
 
