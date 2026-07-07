@@ -41,13 +41,21 @@
 </style>
 
 <!-- Page Header -->
-<div class="relative bg-black border-b border-zinc-800 overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
-        <h1 class="text-4xl md:text-5xl font-black text-white tracking-tight mb-4">
-            Katalog <span class="text-transparent bg-clip-text bg-primary">Film</span>
+<div class="relative bg-black overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-zinc-900 via-black to-zinc-950"></div>
+    
+    <!-- Cinematic glowing accents -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full filter blur-[120px] mix-blend-screen pointer-events-none"></div>
+    <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-red-900/20 rounded-full filter blur-[100px] pointer-events-none"></div>
+    
+    <!-- Smooth bottom gradient transition -->
+    <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-dark to-transparent pointer-events-none"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10 pb-24">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight mb-4 drop-shadow-lg">
+            Katalog <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-red-400">Film</span>
         </h1>
-        <p class="text-zinc-600 max-w-2xl text-lg">
+        <p class="text-zinc-400 max-w-2xl text-lg font-light">
             Temukan semua film yang sedang tayang maupun yang akan segera hadir di Cinema Express.
         </p>
     </div>
@@ -134,7 +142,7 @@
                 <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
                     <?php foreach ($movies as $movie): ?>
                     <?php 
-                        $statusClass = $movie->status === 'now_playing' ? 'bg-primary text-black' : 'bg-blue-500 text-white';
+                        $statusClass = $movie->status === 'now_playing' ? 'bg-green-500 text-black' : 'bg-yellow-500 text-black';
                         $statusLabel = $movie->status === 'now_playing' ? 'Sedang Tayang' : 'Segera';
                     ?>
                     <a href="<?= base_url('movie/' . $movie->id) ?>" class="movie-card group block">

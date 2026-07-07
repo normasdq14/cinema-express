@@ -39,18 +39,25 @@
 </style>
 
 <!-- Hero Section -->
-<div class="relative bg-black overflow-hidden border-b border-zinc-800 py-20">
-    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none"></div>
-    <div class="absolute top-0 right-0 w-96 h-96 bg-primary rounded-full filter blur-[160px] opacity-10 pointer-events-none"></div>
+<div class="relative bg-black overflow-hidden py-20 pb-32">
+    <div class="absolute inset-0 bg-gradient-to-br from-zinc-900 via-black to-zinc-950"></div>
+    
+    <!-- Cinematic glowing accents -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full filter blur-[120px] mix-blend-screen pointer-events-none"></div>
+    <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-red-900/20 rounded-full filter blur-[100px] pointer-events-none"></div>
+    
+    <!-- Smooth bottom gradient transition -->
+    <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-dark to-transparent pointer-events-none"></div>
+
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
         <div class="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-6">
             <i class="fa-solid fa-location-dot"></i>
             Lokasi Kami
         </div>
-        <h1 class="text-4xl md:text-6xl font-black text-white mb-5 tracking-tight">
-            Temukan <span class="text-transparent bg-clip-text bg-primary">Bioskop</span> Terdekat
+        <h1 class="text-4xl md:text-6xl font-black text-white mb-5 tracking-tight drop-shadow-lg">
+            Temukan <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-red-400">Bioskop</span> Terdekat
         </h1>
-        <p class="text-zinc-600 text-lg max-w-2xl mx-auto">
+        <p class="text-zinc-400 text-lg font-light max-w-2xl mx-auto">
             Nikmati pengalaman sinematik premium di semua lokasi kami. Teknologi terbaik, kenyamanan tertinggi.
         </p>
 

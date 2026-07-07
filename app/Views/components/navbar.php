@@ -1,4 +1,4 @@
-<nav class="bg-card/95 backdrop-blur-md border-b border-zinc-800 fixed w-full z-50 top-0 transition-all shadow-lg">
+<nav class="bg-card/80 backdrop-blur-md border-b border-zinc-800 fixed w-full z-50 top-0 transition-all shadow-lg">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16">
             
@@ -57,7 +57,7 @@
                                     </form>
                                     <?php endif; ?>
                                 </div>
-                                <div class="max-h-64 overflow-y-auto">
+                                <div class="max-h-64 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                                     <?php if(empty($notifications)): ?>
                                         <p class="text-sm text-zinc-500 text-center py-4">Belum ada notifikasi.</p>
                                     <?php else: ?>
@@ -68,9 +68,9 @@
                                                         <i class="fa-solid <?= str_contains($notif->title, 'Ticket') ? 'fa-ticket' : (str_contains($notif->title, 'Food') ? 'fa-burger' : 'fa-bell') ?>"></i>
                                                     </div>
                                                     <div class="flex-1">
-                                                        <p class="text-sm font-medium text-white <?= $notif->is_read ? 'text-zinc-300' : '' ?>"><?= esc($notif->title) ?></p>
-                                                        <p class="text-xs text-zinc-400 mt-1"><?= esc($notif->message) ?></p>
-                                                        <p class="text-[10px] text-zinc-500 mt-1"><?= date('d M Y H:i', strtotime($notif->created_at)) ?></p>
+                                                        <p class="text-sm font-medium <?= $notif->is_read ? 'text-zinc-300' : 'text-white' ?>"><?= esc($notif->title) ?></p>
+                                                        <p class="text-xs text-zinc-300 mt-1"><?= esc($notif->message) ?></p>
+                                                        <p class="text-[10px] text-zinc-400 mt-1"><?= date('d M Y H:i', strtotime($notif->created_at)) ?></p>
                                                     </div>
                                                     <?php if(!$notif->is_read): ?>
                                                     <form action="<?= base_url('notifications/mark-read/' . $notif->id) ?>" method="POST" class="ml-2">

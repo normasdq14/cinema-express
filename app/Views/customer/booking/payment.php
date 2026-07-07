@@ -59,7 +59,7 @@
         <!-- Midtrans integration -->
         <?php if ($snapToken): ?>
             <button id="pay-button" class="bg-primary hover:bg-red-700 text-white font-bold py-3 px-8 rounded-xl shadow-[0_5px_15px_rgba(229,9,20,0.3)] transition-all">
-                <i class="fa-solid fa-credit-card mr-2"></i> Bayar Sekarang (Midtrans)
+                <i class="fa-solid fa-credit-card mr-2"></i> Bayar Sekarang
             </button>
         <?php else: ?>
             <button disabled class="bg-zinc-700 text-zinc-500 font-bold py-3 px-8 rounded-xl cursor-not-allowed">

@@ -72,10 +72,18 @@ $s = $statusMap[$movie->status] ?? ['label' => $movie->status, 'class' => 'bg-zi
 
         <!-- Trailer -->
         <?php if ($movie->trailer_url): ?>
+        <?php
+            $embedUrl = $movie->trailer_url;
+            if (preg_match('/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i', $movie->trailer_url, $matches)) {
+                if (isset($matches[1]) && strlen($matches[1]) == 11) {
+                    $embedUrl = 'https://www.youtube.com/embed/' . $matches[1] . '?rel=0&modestbranding=1';
+                }
+            }
+        ?>
         <div class="bg-card border border-zinc-800 rounded-xl p-6">
             <h3 class="text-base font-semibold text-white mb-4">Official Trailer</h3>
             <div class="aspect-video rounded-lg overflow-hidden bg-card">
-                <iframe src="<?= esc($movie->trailer_url) ?>" frameborder="0"
+                <iframe src="<?= esc($embedUrl) ?>" frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen class="w-full h-full"></iframe>
             </div>

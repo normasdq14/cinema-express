@@ -50,6 +50,23 @@
         <?= $this->renderSection('content') ?>
     </div>
 
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        window.alert = function(message) {
+            Swal.fire({
+                text: message,
+                icon: 'info',
+                background: '#1e1e1e',
+                color: '#e4e4e7',
+                confirmButtonColor: '#E50914',
+                customClass: {
+                    popup: 'border border-zinc-800 rounded-2xl shadow-2xl'
+                }
+            });
+        };
+    </script>
+
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
     <?= $this->renderSection('scripts') ?>

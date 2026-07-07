@@ -2,10 +2,16 @@
 
 <?= $this->section('full_width_content') ?>
 <!-- Hero Section -->
-<div class="relative bg-black overflow-hidden border-b border-zinc-800">
+<div class="relative overflow-hidden bg-black" style="min-height: 560px;">
+    <!-- Cinema Background -->
+    <div class="absolute inset-0 z-0 bg-cover bg-center opacity-40" style="background-image: url('<?= base_url('images/cinema_background.png') ?>');"></div>
+    
+    <!-- Gradients -->
     <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent z-10"></div>
-    <!-- Abstract Background -->
-    <div class="absolute inset-0 opacity-30 flex items-center justify-end">
+    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/50 to-transparent z-10"></div>
+
+    <!-- Abstract Glow -->
+    <div class="absolute inset-0 opacity-30 flex items-center justify-end z-10">
         <div class="w-96 h-96 bg-primary rounded-full filter blur-[100px]"></div>
     </div>
     
@@ -70,7 +76,7 @@
                     <div class="p-4">
                         <div class="flex justify-between items-start mb-2">
                             <h3 class="text-lg font-bold text-white leading-tight truncate mr-2"><?= esc($movie->title) ?></h3>
-                            <span class="bg-primary/20 text-primary text-xs font-bold px-2 py-1 rounded border border-primary/30 whitespace-nowrap">Sedang Tayang</span>
+                            <span class="bg-green-500/20 text-green-500 text-xs font-bold px-2 py-1 rounded border border-green-500/30 whitespace-nowrap">Sedang Tayang</span>
                         </div>
                         <div class="flex items-center text-sm text-zinc-500">
                             <span><i class="fa-regular fa-clock mr-1"></i> <?= esc($movie->duration_minutes ?? $movie->duration) ?> min</span>
@@ -106,7 +112,7 @@
                     
                     <!-- Overlay -->
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                        <a href="<?= base_url('movie/' . $movie->id) ?>" class="w-full py-2 bg-zinc-700 hover:bg-zinc-600 text-white text-center rounded-lg font-medium shadow-lg transition">Lihat Detail</a>
+                        <a href="<?= base_url('movie/' . $movie->id) ?>" class="w-full py-2 bg-zinc-700 hover:bg-zinc-600 text-yellow-400 text-center rounded-lg font-medium shadow-lg transition">Lihat Detail</a>
                     </div>
                 </div>
                 
@@ -114,7 +120,7 @@
                 <div class="p-4">
                     <div class="flex justify-between items-start mb-2">
                         <h3 class="text-lg font-bold text-white leading-tight truncate mr-2"><?= esc($movie->title) ?></h3>
-                        <span class="bg-zinc-700/50 text-zinc-400 text-xs font-bold px-2 py-1 rounded border border-zinc-600/50 whitespace-nowrap">Segera</span>
+                        <span class="bg-yellow-500/20 text-yellow-400 text-xs font-bold px-2 py-1 rounded border border-yellow-500/30 whitespace-nowrap">Segera</span>
                     </div>
                     <div class="flex items-center text-sm text-zinc-500">
                         <span><i class="fa-regular fa-clock mr-1"></i> <?= esc($movie->duration_minutes ?? $movie->duration) ?> min</span>

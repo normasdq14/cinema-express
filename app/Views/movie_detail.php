@@ -43,8 +43,8 @@
     .bg-blur-poster {
         background-size: cover;
         background-position: center top;
-        filter: blur(30px) brightness(0.35) saturate(1.5);
-        transform: scale(1.15);
+        filter: blur(20px) brightness(0.5) saturate(1.2);
+        transform: scale(1.1);
     }
     .divider-glow {
         height: 1px;
@@ -70,8 +70,8 @@
     <div class="absolute inset-0 z-0">
         <?php $posterSrc = filter_var($movie->poster_url, FILTER_VALIDATE_URL) ? $movie->poster_url : base_url('uploads/posters/' . $movie->poster_url); ?>
         <div class="absolute inset-0 bg-blur-poster" style="background-image: url('<?= $posterSrc ?>');"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/90 via-[#0a0a0a]/60 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent"></div>
     </div>
     <?php else: ?>
     <div class="absolute inset-0 bg-gradient-to-br from-zinc-950 to-black z-0"></div>
@@ -100,12 +100,12 @@
                 <!-- Status badge -->
                 <div class="anim-fade-up anim-delay-1 mb-4">
                     <?php if(strtolower($movie->status) === 'now_playing'): ?>
-                        <span class="badge-pill bg-primary/20 text-primary border border-primary/40">
-                            <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                        <span class="badge-pill bg-green-500/20 text-green-500 border border-green-500/40">
+                            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
                             Sedang Tayang
                         </span>
                     <?php else: ?>
-                        <span class="badge-pill bg-zinc-800 text-zinc-300 border border-zinc-700">
+                        <span class="badge-pill bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">
                             Segera Tayang
                         </span>
                     <?php endif; ?>
@@ -203,12 +203,11 @@
      TRAILER
 ═══════════════════════════════════════════════════════════ -->
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-    <div class="flex items-center gap-4 mb-6">
-        <i class="fa-solid fa-play text-primary"></i>
+    <div class="flex items-center justify-center gap-4 mb-6">
+        <i class="fa-solid fa-play text-primary text-xl"></i>
         <h2 class="text-2xl font-bold text-white">Trailer Resmi</h2>
-        <div class="flex-1 divider-glow"></div>
     </div>
-    <div class="trailer-wrapper aspect-video w-full max-w-4xl">
+    <div class="trailer-wrapper aspect-video w-full max-w-4xl mx-auto">
         <iframe src="<?= $embedUrl ?>" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
 </div>
@@ -221,13 +220,13 @@
 
 <?php if ($movie->status === 'coming_soon'): ?>
 <div class="mt-8 mb-16">
-    <div class="bg-blue-900/10 border border-blue-900/50 rounded-3xl p-12 text-center shadow-2xl relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-br from-blue-600/10 to-transparent pointer-events-none"></div>
-        <div class="w-20 h-20 bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-6 border border-blue-800/50 relative z-10">
-            <i class="fa-solid fa-hourglass-half text-3xl text-blue-400"></i>
+    <div class="bg-yellow-900/10 border border-yellow-900/50 rounded-3xl p-12 text-center shadow-2xl relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-yellow-600/10 to-transparent pointer-events-none"></div>
+        <div class="w-20 h-20 bg-yellow-900/30 rounded-full flex items-center justify-center mx-auto mb-6 border border-yellow-800/50 relative z-10">
+            <i class="fa-solid fa-hourglass-half text-3xl text-yellow-400"></i>
         </div>
         <h2 class="text-3xl font-black text-white mb-3 relative z-10">Segera Tayang</h2>
-        <p class="text-blue-200/60 max-w-md mx-auto text-lg relative z-10">Tiket untuk film ini belum tersedia. Pantau terus pembaruannya!</p>
+        <p class="text-yellow-200/60 max-w-md mx-auto text-lg relative z-10">Tiket untuk film ini belum tersedia. Pantau terus pembaruannya!</p>
     </div>
 </div>
 <?php else: ?>

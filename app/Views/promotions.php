@@ -10,18 +10,25 @@
 
 <?= $this->section('full_width_content') ?>
 <!-- Page Hero -->
-<div class="relative bg-black border-b border-zinc-800 overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none"></div>
-    <div class="absolute top-0 right-0 w-80 h-80 bg-primary rounded-full filter blur-[150px] opacity-10 pointer-events-none"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
+<div class="relative bg-black overflow-hidden pb-24">
+    <div class="absolute inset-0 bg-gradient-to-br from-zinc-900 via-black to-zinc-950"></div>
+    
+    <!-- Cinematic glowing accents -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-primary/20 rounded-full filter blur-[120px] mix-blend-screen pointer-events-none"></div>
+    <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-red-900/20 rounded-full filter blur-[100px] pointer-events-none"></div>
+    
+    <!-- Smooth bottom gradient transition -->
+    <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-dark to-transparent pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
         <div class="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-6">
             <i class="fa-solid fa-tags"></i>
             Penawaran Spesial
         </div>
-        <h1 class="text-4xl md:text-5xl font-black text-white mb-4 tracking-tight">
-            Promosi & <span class="text-transparent bg-clip-text bg-primary">Voucer</span>
+        <h1 class="text-4xl md:text-5xl font-black text-white mb-4 tracking-tight drop-shadow-lg">
+            Promosi & <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-red-400">Voucer</span>
         </h1>
-        <p class="text-zinc-500 text-lg max-w-2xl">
+        <p class="text-zinc-400 font-light text-lg max-w-2xl">
             Dapatkan penawaran terbaik untuk tiket film Anda. Jangan lewatkan promo eksklusif dan voucer diskon spesial!
         </p>
         <?php if (!empty($promotions) || !empty($vouchers)): ?>

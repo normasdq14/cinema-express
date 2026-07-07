@@ -157,20 +157,6 @@ Cashier POS
             </div>
         </div>
     </div>
-
-    <!-- Custom Alert Modal -->
-    <div id="customAlertModal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-[60] hidden opacity-0 transition-opacity">
-        <div class="bg-card border border-zinc-800 rounded-2xl p-6 w-full max-w-sm transform scale-95 transition-transform text-center">
-            <div id="alertIconContainer" class="mb-4">
-                <!-- Icon injected here -->
-            </div>
-            <h3 id="alertTitle" class="text-xl font-bold text-white mb-2">Alert</h3>
-            <p id="alertMessage" class="text-zinc-600 mb-6">Message goes here.</p>
-            <button type="button" id="btnAlertOk" class="w-full bg-primary hover:bg-red-700 text-black font-bold py-3 rounded-xl transition-all">
-                OK
-            </button>
-        </div>
-    </div>
 </div>
 <?= $this->endSection() ?>
 
@@ -460,47 +446,30 @@ Cashier POS
     // --- Custom Alert Logic ---
     let alertCallback = null;
     function showCustomAlert(title, message, type = 'warning', callback = null) {
-        const modal = document.getElementById('customAlertModal');
-        const iconContainer = document.getElementById('alertIconContainer');
-        const titleEl = document.getElementById('alertTitle');
-        const msgEl = document.getElementById('alertMessage');
-        const btnOk = document.getElementById('btnAlertOk');
-
         alertCallback = callback;
-        titleEl.innerText = title;
-        msgEl.innerHTML = message.replace(/\n/g, '<br>');
-
-        if (type === 'success') {
-            iconContainer.innerHTML = '<i class="fa-solid fa-circle-check text-5xl text-green-500"></i>';
-            btnOk.className = 'w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-xl transition-all';
-        } else if (type === 'error') {
-            iconContainer.innerHTML = '<i class="fa-solid fa-circle-xmark text-5xl text-red-500"></i>';
-            btnOk.className = 'w-full bg-red-500 hover:opacity-90 text-white font-bold py-3 rounded-xl transition-all';
-        } else {
-            iconContainer.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-5xl text-yellow-500"></i>';
-            btnOk.className = 'w-full bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 rounded-xl transition-all';
+        
+        let swalIcon = type;
+        if(type === 'error' || type === 'success' || type === 'warning' || type === 'info' || type === 'question') {
+            swalIcon = type;
         }
 
-        btnOk.onclick = function() {
-            closeCustomAlert();
+        Swal.fire({
+            title: title,
+            html: message.replace(/\n/g, '<br>'),
+            icon: swalIcon,
+            background: '#1e1e1e',
+            color: '#e4e4e7',
+            confirmButtonColor: '#E50914',
+            customClass: {
+                popup: 'border border-zinc-800 rounded-2xl shadow-2xl'
+            }
+        }).then((result) => {
             if (alertCallback) alertCallback();
-        };
-
-        modal.classList.remove('hidden');
-        setTimeout(() => {
-            modal.classList.remove('opacity-0');
-            modal.querySelector('div').classList.remove('scale-95');
-            btnOk.focus();
-        }, 10);
+        });
     }
 
     function closeCustomAlert() {
-        const modal = document.getElementById('customAlertModal');
-        modal.classList.add('opacity-0');
-        modal.querySelector('div').classList.add('scale-95');
-        setTimeout(() => {
-            modal.classList.add('hidden');
-        }, 300);
+        Swal.close();
     }
 
     // Initialize

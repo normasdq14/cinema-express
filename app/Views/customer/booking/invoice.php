@@ -39,21 +39,21 @@
                     </div>
                 <?php endif; ?>
                 <div class="flex-1">
-                    <h2 class="text-3xl font-black text-zinc-900 mb-1 uppercase tracking-tight"><?= esc($booking->movie_title) ?></h2>
+                    <h2 class="text-3xl font-black text-white mb-1 uppercase tracking-tight"><?= esc($booking->movie_title) ?></h2>
                     <p class="text-zinc-600 font-medium mb-4"><?= esc($booking->cinema_name) ?></p>
                     
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <p class="text-xs text-zinc-600 uppercase tracking-wider font-bold mb-1">Tanggal</p>
-                            <p class="text-zinc-900 font-bold"><?= date('D, d M Y', strtotime($booking->show_date)) ?></p>
+                            <p class="text-white font-bold"><?= date('D, d M Y', strtotime($booking->show_date)) ?></p>
                         </div>
                         <div>
                             <p class="text-xs text-zinc-600 uppercase tracking-wider font-bold mb-1">Waktu</p>
-                            <p class="text-zinc-900 font-bold"><?= date('H:i', strtotime($booking->start_time)) ?> WIB</p>
+                            <p class="text-white font-bold"><?= date('H:i', strtotime($booking->start_time)) ?> WIB</p>
                         </div>
                         <div>
                             <p class="text-xs text-zinc-600 uppercase tracking-wider font-bold mb-1">Studio</p>
-                            <p class="text-zinc-900 font-bold"><?= esc($booking->studio_name) ?></p>
+                            <p class="text-white font-bold"><?= esc($booking->studio_name) ?></p>
                         </div>
                         <div>
                             <p class="text-xs text-zinc-600 uppercase tracking-wider font-bold mb-1">Kursi (<?= $booking->total_tickets ?>)</p>
@@ -71,7 +71,7 @@
                 <div class="flex justify-between items-end">
                     <div>
                         <p class="text-xs text-zinc-600 uppercase tracking-wider font-bold mb-1">Pelanggan</p>
-                        <p class="text-zinc-900 font-bold"><?= esc($booking->user_name) ?></p>
+                        <p class="text-white font-bold"><?= esc($booking->user_name) ?></p>
                     </div>
                     <div class="text-right">
                         <p class="text-xs text-zinc-600 uppercase tracking-wider font-bold mb-1">Total Bayar</p>
