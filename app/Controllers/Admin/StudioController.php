@@ -64,10 +64,11 @@ class StudioController extends BaseController
     public function store()
     {
         $rules = [
-            'cinema_id' => 'required|integer',
-            'name'      => 'required|min_length[2]|max_length[100]',
-            'type'      => 'required|in_list[Regular,IMAX,Premium,4DX]',
-            'capacity'  => 'required|integer|greater_than[0]',
+            'cinema_id'     => 'required|integer',
+            'name'          => 'required|min_length[2]|max_length[100]',
+            'type'          => 'required|in_list[Regular,IMAX,Premium,4DX]',
+            'total_rows'    => 'required|integer|greater_than[0]|less_than_equal_to[26]',
+            'total_columns' => 'required|integer|greater_than[0]',
         ];
 
         if (!$this->validate($rules)) {
@@ -75,7 +76,9 @@ class StudioController extends BaseController
         }
 
         try {
-            $this->studioService->createStudio($this->request->getPost());
+            $data = $this->request->getPost();
+            $data['capacity'] = (int)$data['total_rows'] * (int)$data['total_columns'];
+            $this->studioService->createStudio($data);
             return redirect()->to(base_url('admin/studios'))->with('success', 'Studio created successfully.');
         } catch (\Exception $e) {
             return redirect()->back()->withInput()->with('error', $e->getMessage());
@@ -107,10 +110,11 @@ class StudioController extends BaseController
     public function update($id)
     {
         $rules = [
-            'cinema_id' => 'required|integer',
-            'name'      => 'required|min_length[2]|max_length[100]',
-            'type'      => 'required|in_list[Regular,IMAX,Premium,4DX]',
-            'capacity'  => 'required|integer|greater_than[0]',
+            'cinema_id'     => 'required|integer',
+            'name'          => 'required|min_length[2]|max_length[100]',
+            'type'          => 'required|in_list[Regular,IMAX,Premium,4DX]',
+            'total_rows'    => 'required|integer|greater_than[0]|less_than_equal_to[26]',
+            'total_columns' => 'required|integer|greater_than[0]',
         ];
 
         if (!$this->validate($rules)) {
@@ -118,7 +122,9 @@ class StudioController extends BaseController
         }
 
         try {
-            $this->studioService->updateStudio((int) $id, $this->request->getPost());
+            $data = $this->request->getPost();
+            $data['capacity'] = (int)$data['total_rows'] * (int)$data['total_columns'];
+            $this->studioService->updateStudio((int) $id, $data);
             return redirect()->to(base_url('admin/studios'))->with('success', 'Studio updated successfully.');
         } catch (\Exception $e) {
             return redirect()->back()->withInput()->with('error', $e->getMessage());

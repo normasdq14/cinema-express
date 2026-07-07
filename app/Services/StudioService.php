@@ -38,36 +38,28 @@ class StudioService extends BaseService
 
     public function createStudio(array $data): int
     {
+        $totalRows = (int) $data['total_rows'];
+        $totalColumns = (int) $data['total_columns'];
+
         $studioId = $this->studioRepo->create([
-            'cinema_id' => $data['cinema_id'],
-            'name'      => $data['name'],
-            'type'      => $data['type'],
-            'capacity'  => $data['capacity'],
+            'cinema_id'     => $data['cinema_id'],
+            'name'          => $data['name'],
+            'type'          => $data['type'],
+            'capacity'      => $data['capacity'],
+            'total_rows'    => $totalRows,
+            'total_columns' => $totalColumns,
         ]);
 
-        // Auto-Generate Seats Layout (Default: 10 per row)
-        $capacity = (int) $data['capacity'];
-        $seatsPerRow = 10;
-        
-        $fullRows = floor($capacity / $seatsPerRow);
-        $remainder = $capacity % $seatsPerRow;
-        
+        // Auto-Generate Seats Layout based on total_rows and total_columns
         $rowsConfig = [];
         $currentRowChar = 'A';
         
-        for ($i = 0; $i < $fullRows; $i++) {
+        for ($i = 0; $i < $totalRows; $i++) {
             $rowsConfig[$currentRowChar] = [
-                'cols' => $seatsPerRow,
+                'cols' => $totalColumns,
                 'type' => 'regular'
             ];
             $currentRowChar++;
-        }
-        
-        if ($remainder > 0) {
-            $rowsConfig[$currentRowChar] = [
-                'cols' => $remainder,
-                'type' => 'regular'
-            ];
         }
         
         if (!empty($rowsConfig)) {
@@ -81,10 +73,12 @@ class StudioService extends BaseService
     public function updateStudio(int $id, array $data): bool
     {
         return $this->studioRepo->update($id, [
-            'cinema_id' => $data['cinema_id'],
-            'name'      => $data['name'],
-            'type'      => $data['type'],
-            'capacity'  => $data['capacity'],
+            'cinema_id'     => $data['cinema_id'],
+            'name'          => $data['name'],
+            'type'          => $data['type'],
+            'capacity'      => $data['capacity'],
+            'total_rows'    => $data['total_rows'],
+            'total_columns' => $data['total_columns'],
         ]);
     }
 

@@ -293,6 +293,47 @@ class MovieRepository extends ScopedRepository
     }
 
     /**
+     * Get similar movies based on shared genres.
+     */
+    public function getSimilarMovies(int $movieId, int $limit = 4): array
+    {
+        $db = \Config\Database::connect();
+        
+        // Get genres for current movie
+        $genres = $db->table('movie_genres')
+                     ->select('genre_id')
+                     ->where('movie_id', $movieId)
+                     ->get()->getResultArray();
+                     
+        if (empty($genres)) {
+            return [];
+        }
+        
+        $genreIds = array_column($genres, 'genre_id');
+        
+        // Find other movies with these genres
+        $similarMovieIds = $db->table('movie_genres')
+            ->select('movie_id')
+            ->whereIn('genre_id', $genreIds)
+            ->where('movie_id !=', $movieId)
+            ->distinct()
+            ->get()->getResultArray();
+            
+        $movieIds = array_column($similarMovieIds, 'movie_id');
+        
+        if (empty($movieIds)) {
+            return [];
+        }
+        
+        return $this->model
+            ->whereIn('id', $movieIds)
+            ->whereIn('status', ['now_playing', 'coming_soon'])
+            ->where('deleted_at', null)
+            ->orderBy('created_at', 'DESC')
+            ->findAll($limit);
+    }
+
+    /**
      * Override base scoped repository filter.
      */
     protected function applyScopeFilter($builder, int $cinemaId)

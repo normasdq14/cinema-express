@@ -30,9 +30,6 @@ class MovieController extends BaseController
                 <a href="'.base_url('admin/genres').'" class="inline-flex items-center gap-2 bg-card hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
                     <i class="fa-solid fa-tags"></i> Genres
                 </a>
-                <button type="button" onclick="openTmdbModal()" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg shadow shadow-blue-600/30 transition-all">
-                    <i class="fa-solid fa-cloud-arrow-down"></i> Import TMDB
-                </button>
                 <a href="'.base_url('admin/movies/create').'" class="inline-flex items-center gap-2 bg-primary hover:bg-red-700 text-white text-sm font-medium px-4 py-2 rounded-lg shadow shadow-primary/30 transition-all">
                     <i class="fa-solid fa-plus"></i> Add Movie
                 </a>
@@ -53,6 +50,9 @@ class MovieController extends BaseController
     public function create()
     {
         $headerActions = '
+            <button type="button" onclick="openTmdbModal()" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg shadow shadow-blue-600/30 transition-all">
+                <i class="fa-solid fa-cloud-arrow-down"></i> Import TMDB
+            </button>
             <a href="'.base_url('admin/movies').'" class="inline-flex items-center gap-2 bg-card hover:bg-zinc-700 border border-zinc-700 text-zinc-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors">
                 <i class="fa-solid fa-arrow-left"></i> Back
             </a>

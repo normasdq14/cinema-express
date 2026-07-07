@@ -22,74 +22,143 @@
         <!-- Main Seat Map -->
         <div class="flex-1 bg-card border border-zinc-800 rounded-2xl p-6 lg:p-10 shadow-xl overflow-hidden">
             
-            <div class="w-full max-w-2xl mx-auto text-center mb-16">
-                <div class="h-2 w-full bg-primary/80 mx-auto rounded-t-full shadow-[0_15px_30px_rgba(229,9,20,0.3)]"></div>
-                <div class="text-xs font-bold tracking-[0.5em] text-zinc-600 mt-4">LAYAR</div>
+            <!-- Screen -->
+            <div class="w-full mb-10">
+                <div class="flex items-center gap-3 mb-2 max-w-3xl mx-auto">
+                    <div class="flex-1 h-[3px] bg-gradient-to-r from-transparent to-zinc-400 rounded-full"></div>
+                    <span class="text-white font-bold text-xl tracking-widest px-3">Screen</span>
+                    <div class="flex-1 h-[3px] bg-gradient-to-l from-transparent to-zinc-400 rounded-full"></div>
+                </div>
+                <div class="h-[6px] bg-gradient-to-b from-zinc-400/80 to-transparent rounded-full max-w-3xl mx-auto shadow-[0_4px_15px_rgba(200,200,200,0.3)]"></div>
             </div>
 
-            <div class="flex flex-col items-center gap-3 overflow-x-auto pb-4 custom-scrollbar">
-                <?php foreach ($seatMap as $row => $seats): ?>
-                    <div class="flex items-center gap-4 justify-center w-max min-w-full">
-                        <div class="w-6 text-zinc-600 font-bold text-sm text-right"><?= esc($row) ?></div>
-                        <div class="flex gap-2">
-                            <?php foreach ($seats as $seat): ?>
-                                <?php 
-                                    $isBooked = $seat->is_booked;
-                                    $isMaintenance = $seat->status === 'maintenance';
-                                    $disabled = $isBooked || $isMaintenance;
-                                    
-                                    $baseClass = 'relative h-10 border rounded-t-xl rounded-b flex items-center justify-center text-xs font-bold transition-all select-none ';
-                                    
-                                    if ($seat->type === 'sweetbox') $baseClass .= ' w-20';
-                                    else $baseClass .= ' w-10';
+            <?php
+            // Collect all unique column numbers across all rows
+            $allColNums = [];
+            foreach ($seatMap as $row => $seats) {
+                foreach ($seats as $seat) {
+                    $allColNums[] = (int)$seat->seat_number;
+                }
+            }
+            $allColNums = array_unique($allColNums);
+            sort($allColNums);
 
-                                    if ($isMaintenance) {
-                                        $seatClass = $baseClass . ' bg-card border-zinc-700 text-zinc-700 cursor-not-allowed';
-                                        $title = "Perbaikan";
-                                    } elseif ($isBooked) {
-                                        $seatClass = $baseClass . ' bg-zinc-700 border-zinc-600 text-zinc-600 cursor-not-allowed opacity-50';
-                                        $title = "Dipesan";
-                                    } else {
-                                        $seatClass = $baseClass . ' bg-card border-zinc-600 text-zinc-400 cursor-pointer hover:border-primary seat-selectable';
-                                        $title = "Rp " . number_format($schedule->price, 0, ',', '.');
-                                    }
-                                ?>
-                                <div class="<?= $seatClass ?>" 
-                                     data-id="<?= $seat->id ?>" 
-                                     data-label="<?= esc($row . $seat->seat_number) ?>"
-                                     title="<?= $title ?>">
-                                    <?= esc($seat->seat_number) ?>
-                                    
-                                    <?php if($seat->type === 'wheelchair'): ?>
-                                        <i class="fa-brands fa-accessible-icon absolute text-[10px] opacity-30 bottom-1"></i>
-                                    <?php elseif($seat->type === 'sweetbox'): ?>
-                                        <i class="fa-solid fa-heart absolute text-[10px] opacity-30 bottom-1"></i>
-                                    <?php endif; ?>
-                                </div>
+            // Create groups to force aisles (walkways) at specific columns
+            // Group 1: Columns 1-2
+            // Group 2: Columns 3-15
+            // Group 3: Columns 16+
+            $colGroups = [];
+            $leftGroup = [];
+            $centerGroup = [];
+            $rightGroup = [];
+            
+            foreach ($allColNums as $colNum) {
+                if ($colNum <= 2) {
+                    $leftGroup[] = $colNum;
+                } elseif ($colNum <= 15) {
+                    $centerGroup[] = $colNum;
+                } else {
+                    $rightGroup[] = $colNum;
+                }
+            }
+            
+            if (!empty($leftGroup)) $colGroups[] = $leftGroup;
+            if (!empty($centerGroup)) $colGroups[] = $centerGroup;
+            if (!empty($rightGroup)) $colGroups[] = $rightGroup;
+
+            // Helper: build an index of seats keyed by seat_number for a given row's seats
+            function buildColIndex(array $seats): array {
+                $idx = [];
+                foreach ($seats as $seat) {
+                    $idx[(int)$seat->seat_number] = $seat;
+                }
+                return $idx;
+            }
+            ?>
+
+            <div class="overflow-x-auto pb-4 custom-scrollbar">
+                <div class="w-max mx-auto">
+
+                    <!-- Column header row -->
+                    <div class="flex items-center mb-2">
+                        <!-- Row label spacer -->
+                        <div class="w-8"></div>
+                        <?php foreach ($colGroups as $gIndex => $group): ?>
+                            <?php if ($gIndex > 0): ?>
+                                <!-- Aisle spacer -->
+                                <div class="w-4"></div>
+                            <?php endif; ?>
+                            <?php foreach ($group as $col): ?>
+                                <div class="w-9 text-center text-xs text-zinc-500 font-semibold"><?= $col ?></div>
                             <?php endforeach; ?>
-                        </div>
-                        <div class="w-6 text-zinc-600 font-bold text-sm text-left"><?= esc($row) ?></div>
+                        <?php endforeach; ?>
+                        <!-- Row label spacer -->
+                        <div class="w-8"></div>
                     </div>
-                <?php endforeach; ?>
+
+                    <!-- Seat rows -->
+                    <?php foreach ($seatMap as $rowLabel => $rowSeats):
+                        $colIndex = buildColIndex($rowSeats);
+                    ?>
+                    <div class="flex items-center mb-1.5">
+                        <!-- Row label left -->
+                        <div class="w-8 text-center text-xs font-bold text-zinc-500"><?= esc($rowLabel) ?></div>
+
+                        <?php foreach ($colGroups as $gIndex => $group): ?>
+                            <?php if ($gIndex > 0): ?>
+                                <!-- Aisle spacer -->
+                                <div class="w-4"></div>
+                            <?php endif; ?>
+                            <?php foreach ($group as $col):
+                                $seat = $colIndex[$col] ?? null;
+                            ?>
+                                <?php if ($seat): ?>
+                                    <?php
+                                    $isBooked = $seat->is_booked;
+                                    $isMaint  = $seat->status === 'maintenance';
+                                    $disabled = $isBooked || $isMaint;
+                                    if ($isMaint) {
+                                        $cls = 'w-8 h-8 rounded flex items-center justify-center text-[10px] font-bold border bg-card border-zinc-700 text-zinc-700 cursor-not-allowed';
+                                    } elseif ($isBooked) {
+                                        $cls = 'w-8 h-8 rounded flex items-center justify-center text-[10px] font-bold border bg-primary/80 border-primary text-white cursor-not-allowed';
+                                    } else {
+                                        $cls = 'w-8 h-8 rounded flex items-center justify-center text-[10px] font-bold border bg-zinc-800 border-zinc-600 text-zinc-300 cursor-pointer hover:border-primary seat-selectable transition-all';
+                                    }
+                                    ?>
+                                    <div class="w-9 flex justify-center">
+                                        <div class="<?= $cls ?>"
+                                             <?= !$disabled ? "data-id=\"{$seat->id}\" data-label=\"" . esc($rowLabel . $seat->seat_number) . "\"" : '' ?>
+                                             title="<?= esc($rowLabel . $seat->seat_number) ?>">
+                                            <?= $isBooked ? '✕' : esc($seat->seat_number) ?>
+                                        </div>
+                                    </div>
+                                <?php else: ?>
+                                    <div class="w-9"></div>
+                                <?php endif; ?>
+                            <?php endforeach; ?>
+                        <?php endforeach; ?>
+
+                        <!-- Row label right -->
+                        <div class="w-8 text-center text-xs font-bold text-zinc-500"><?= esc($rowLabel) ?></div>
+                    </div>
+                    <?php endforeach; ?>
+
+                </div>
             </div>
 
             <!-- Legend -->
-            <div class="flex flex-wrap justify-center gap-6 mt-12 pt-6 border-t border-zinc-800">
+            <div class="flex flex-wrap justify-center gap-6 mt-10 pt-6 border-t border-zinc-800">
                 <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-t bg-card border border-zinc-600"></div>
+                    <div class="w-7 h-7 rounded bg-zinc-800 border border-zinc-600 flex items-center justify-center text-[10px] text-zinc-300 font-bold">3</div>
                     <span class="text-sm text-zinc-500">Tersedia</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-t bg-primary border border-primary"></div>
+                    <div class="w-7 h-7 rounded bg-primary border border-primary flex items-center justify-center text-[10px] text-white font-bold">3</div>
                     <span class="text-sm text-zinc-500">Dipilih</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded-t bg-zinc-700 border border-zinc-600 opacity-50"></div>
+                    <div class="w-7 h-7 rounded bg-primary/80 border border-primary flex items-center justify-center text-white font-bold text-sm">✕</div>
                     <span class="text-sm text-zinc-500">Dipesan</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <div class="w-8 h-6 rounded-t bg-card border border-zinc-600 flex items-end justify-center pb-1"><i class="fa-solid fa-heart text-[8px] opacity-50"></i></div>
-                    <span class="text-sm text-zinc-500">Sweetbox</span>
                 </div>
             </div>
         </div>

@@ -110,12 +110,16 @@ class Home extends BaseController
             $inWatchlist = $watchlistModel->where('user_id', session('userId'))->where('movie_id', $id)->first() !== null;
         }
 
+        $movieRepo = new \App\Repositories\MovieRepository();
+        $similarMovies = $movieRepo->getSimilarMovies($id, 4);
+
         return view('movie_detail', [
             'movie'          => $movie,
             'cinemas'        => $cinemas,
             'inWatchlist'    => $inWatchlist,
             'availableDates' => $availableDates,
-            'selectedDate'   => $selectedDate
+            'selectedDate'   => $selectedDate,
+            'similarMovies'  => $similarMovies
         ]);
     }
 

@@ -37,7 +37,7 @@
                                class="w-full px-3 py-2.5 bg-card border border-zinc-700 text-white text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary placeholder-zinc-500 transition-colors">
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div>
                             <label class="block text-sm font-medium text-zinc-500 mb-1.5">Type <span class="text-primary">*</span></label>
                             <select name="type" required class="w-full px-3 py-2.5 bg-card border border-zinc-700 text-white text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-colors">
@@ -48,9 +48,15 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-zinc-500 mb-1.5">Capacity (Seats) <span class="text-primary">*</span></label>
-                            <input type="number" name="capacity" value="<?= old('capacity', $studio?->capacity ?? '') ?>"
-                                   required min="1" placeholder="e.g. 50"
+                            <label class="block text-sm font-medium text-zinc-500 mb-1.5">Total Rows (Vertical) <span class="text-primary">*</span></label>
+                            <input type="number" name="total_rows" value="<?= old('total_rows', $studio?->total_rows ?? '') ?>"
+                                   required min="1" max="26" placeholder="e.g. 10 (A-J)"
+                                   class="w-full px-3 py-2.5 bg-card border border-zinc-700 text-white text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary placeholder-zinc-500 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-zinc-500 mb-1.5">Total Columns (Horizontal) <span class="text-primary">*</span></label>
+                            <input type="number" name="total_columns" value="<?= old('total_columns', $studio?->total_columns ?? '') ?>"
+                                   required min="1" placeholder="e.g. 15"
                                    class="w-full px-3 py-2.5 bg-card border border-zinc-700 text-white text-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary placeholder-zinc-500 transition-colors">
                         </div>
                     </div>

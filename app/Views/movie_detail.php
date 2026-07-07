@@ -302,6 +302,49 @@
 </div>
 <?php endif; ?>
 
+<!-- ═══════════════════════════════════════════════════════════
+     SIMILAR MOVIES (REKOMENDASI FILM SERUPA)
+═══════════════════════════════════════════════════════════ -->
+<?php if(!empty($similarMovies)): ?>
+<div class="mt-16 mb-16 border-t border-zinc-800/50 pt-12">
+    <div class="flex items-center gap-4 mb-8">
+        <h2 class="text-2xl font-bold text-white">Film Serupa</h2>
+        <div class="flex-1 divider-glow"></div>
+    </div>
+    
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <?php foreach($similarMovies as $simMovie): ?>
+            <div class="group relative rounded-2xl overflow-hidden bg-card border border-zinc-800 transition-transform duration-300 hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(229,9,20,0.2)]">
+                <!-- Poster -->
+                <div class="aspect-[2/3] w-full bg-card relative">
+                    <?php if(!empty($simMovie->poster_url)): ?>
+                        <?php $posterSrc = filter_var($simMovie->poster_url, FILTER_VALIDATE_URL) ? $simMovie->poster_url : base_url('uploads/posters/' . $simMovie->poster_url); ?>
+                        <img src="<?= $posterSrc ?>" alt="<?= esc($simMovie->title) ?>" class="w-full h-full object-cover">
+                    <?php else: ?>
+                        <div class="flex items-center justify-center h-full text-zinc-600 border-b border-zinc-800">
+                            <i class="fa-solid fa-film text-2xl"></i>
+                        </div>
+                    <?php endif; ?>
+                    
+                    <!-- Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <a href="<?= base_url('movie/' . $simMovie->id) ?>" class="w-full py-2 bg-primary text-white text-center rounded-lg font-medium shadow-lg hover:bg-red-600 transition">Lihat Detail</a>
+                    </div>
+                </div>
+                
+                <!-- Details -->
+                <div class="p-4">
+                    <h3 class="text-base font-bold text-white leading-tight truncate mb-1"><?= esc($simMovie->title) ?></h3>
+                    <div class="flex items-center text-xs text-zinc-500">
+                        <span><i class="fa-regular fa-clock mr-1"></i> <?= esc($simMovie->duration ?? $simMovie->duration_minutes) ?> min</span>
+                    </div>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+</div>
+<?php endif; ?>
+
 <style>
     .hide-scrollbar::-webkit-scrollbar { display: none; }
     .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

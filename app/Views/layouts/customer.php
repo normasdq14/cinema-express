@@ -39,9 +39,13 @@
 
     <!-- Main Content -->
     <main class="flex-grow pt-16">
+        <?php if (session()->getFlashdata('success') || session()->getFlashdata('error') || session('errors')): ?>
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+            <?= $this->include('components/alert') ?>
+        </div>
+        <?php endif; ?>
         <?= $this->renderSection('full_width_content') ?>
         <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
-            <?= $this->include('components/alert') ?>
             <?= $this->renderSection('content') ?>
         </div>
     </main>
