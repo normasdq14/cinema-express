@@ -33,9 +33,10 @@
 <body class="bg-card text-gray-200 font-sans antialiased flex items-center justify-center min-h-screen relative overflow-hidden">
     
     <!-- Background Decoration -->
-    <div class="absolute inset-0 z-0 opacity-20">
-        <div class="absolute inset-0 bg-gradient-to-br from-primary/30 to-dark"></div>
-        <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+    <div class="absolute inset-0 z-0">
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('<?= base_url('images/auth-bg.png') ?>');"></div>
+        <!-- Dark overlay to ensure card visibility -->
+        <div class="absolute inset-0 bg-black/85 backdrop-blur-[2px]"></div>
     </div>
 
     <!-- Auth Card container -->
