@@ -3,7 +3,7 @@
 
 <div class="max-w-6xl mx-auto px-4 py-8">
     <div class="flex items-center gap-3 mb-8">
-        <a href="<?= base_url('movies/show/' . $schedule->movie_id) ?>" class="w-10 h-10 rounded-full bg-card flex items-center justify-center text-white hover:bg-zinc-700 transition-colors">
+        <a href="<?= base_url('movie/' . $schedule->movie_id) ?>" class="w-10 h-10 rounded-full bg-card flex items-center justify-center text-white hover:bg-zinc-700 transition-colors">
             <i class="fa-solid fa-arrow-left"></i>
         </a>
         <div>
