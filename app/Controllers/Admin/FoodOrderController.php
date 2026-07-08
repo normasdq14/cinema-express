@@ -71,23 +71,19 @@ class FoodOrderController extends BaseController
 
         $status = $this->request->getPost('status');
         $validStatuses = [
-            'pending', 'paid', 'preparing', 'ready', 'picked_up', 
-            'out_for_delivery', 'delivered', 'completed', 'cancelled'
+            'pending', 'confirmed', 'preparing', 'ready', 'completed', 'cancelled'
         ];
         
         if (!in_array($status, $validStatuses)) {
             return redirect()->back()->with('error', 'Invalid status.');
         }
 
-        $currentStatus = $order->status;
+        $currentStatus = $order->status ?: 'pending';
         $allowedTransitions = [
-            'pending' => ['cancelled'],
-            'paid' => ['preparing', 'cancelled'],
-            'preparing' => ['ready', 'out_for_delivery'],
-            'ready' => ['picked_up'],
-            'out_for_delivery' => ['delivered'],
-            'picked_up' => ['completed'],
-            'delivered' => ['completed'],
+            'pending' => ['confirmed', 'cancelled'],
+            'confirmed' => ['preparing', 'cancelled'],
+            'preparing' => ['ready'],
+            'ready' => ['completed'],
             'completed' => [],
             'cancelled' => []
         ];

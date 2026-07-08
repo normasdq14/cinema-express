@@ -128,7 +128,21 @@ class Home extends BaseController
         $cinemaRepo = new \App\Repositories\CinemaRepository();
         $cinemas = $cinemaRepo->getCinemasWithStats();
 
-        return view('cinemas', ['cinemas' => $cinemas]);
+        $db = \Config\Database::connect();
+        $today = date('Y-m-d');
+        $totalActiveMovies = $db->table('schedules')
+                ->select('COUNT(DISTINCT schedules.movie_id) as cnt')
+                ->join('studios', 'studios.id = schedules.studio_id AND studios.deleted_at IS NULL')
+                ->join('cinemas', 'cinemas.id = studios.cinema_id AND cinemas.deleted_at IS NULL')
+                ->where('schedules.status', 'active')
+                ->where('schedules.deleted_at', null)
+                ->where('schedules.show_date >=', $today)
+                ->get()->getRow()->cnt ?? 0;
+
+        return view('cinemas', [
+            'cinemas' => $cinemas,
+            'totalActiveMovies' => $totalActiveMovies
+        ]);
     }
 
     public function promotions()

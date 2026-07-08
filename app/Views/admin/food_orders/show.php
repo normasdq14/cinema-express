@@ -101,7 +101,7 @@
                 <?= csrf_field() ?>
                 <select name="status" class="w-full px-4 py-3 bg-card border border-zinc-700 text-white rounded-lg focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-colors">
                     <?php 
-                    $statuses = ['pending', 'paid', 'preparing', 'ready', 'picked_up', 'out_for_delivery', 'delivered', 'completed', 'cancelled'];
+                    $statuses = ['pending', 'confirmed', 'preparing', 'ready', 'completed', 'cancelled'];
                     foreach($statuses as $st): ?>
                         <option value="<?= $st ?>" <?= $order->status === $st ? 'selected' : '' ?>><?= ucfirst(str_replace('_', ' ', $st)) ?></option>
                     <?php endforeach; ?>

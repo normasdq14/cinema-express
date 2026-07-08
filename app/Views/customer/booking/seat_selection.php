@@ -76,7 +76,7 @@
             }
             ?>
 
-            <div class="overflow-x-auto pb-4 custom-scrollbar">
+            <div class="w-full flex justify-center overflow-x-auto">
                 <div class="w-max mx-auto">
 
                     <!-- Column header row -->
@@ -149,11 +149,11 @@
             <!-- Legend -->
             <div class="flex flex-wrap justify-center gap-6 mt-10 pt-6 border-t border-zinc-800">
                 <div class="flex items-center gap-2">
-                    <div class="w-7 h-7 rounded bg-zinc-800 border border-zinc-600 flex items-center justify-center text-[10px] text-zinc-300 font-bold">3</div>
+                    <div class="w-7 h-7 rounded bg-zinc-800 border border-zinc-600 flex items-center justify-center text-[10px] text-zinc-300 font-bold"></div>
                     <span class="text-sm text-zinc-500">Tersedia</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <div class="w-7 h-7 rounded bg-primary border border-primary flex items-center justify-center text-[10px] text-white font-bold">3</div>
+                    <div class="w-7 h-7 rounded bg-primary border border-primary flex items-center justify-center text-[10px] text-white font-bold"></div>
                     <span class="text-sm text-zinc-500">Dipilih</span>
                 </div>
                 <div class="flex items-center gap-2">

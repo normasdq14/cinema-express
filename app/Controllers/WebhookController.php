@@ -175,7 +175,7 @@ class WebhookController extends ResourceController
                 foreach ($relatedFoodOrders as $fOrder) {
                     $newFOrderStatus = $fOrder->status;
                     if ($newBookingStatus === 'paid') {
-                        $newFOrderStatus = 'paid';
+                        $newFOrderStatus = 'confirmed';
                     } elseif ($newBookingStatus === 'cancelled') {
                         $newFOrderStatus = 'cancelled';
                         

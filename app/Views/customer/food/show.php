@@ -22,9 +22,9 @@
                 <?php else: ?>
                     <?php 
                         if ($order->pickup_method === 'pickup_counter') {
-                            $flows = ['pending' => 'Pending', 'paid' => 'Dibayar', 'preparing' => 'Disiapkan', 'ready' => 'Siap', 'picked_up' => 'Diambil', 'completed' => 'Selesai'];
+                            $flows = ['pending' => 'Pending', 'confirmed' => 'Dikonfirmasi', 'preparing' => 'Disiapkan', 'ready' => 'Siap Diambil', 'completed' => 'Selesai'];
                         } else {
-                            $flows = ['pending' => 'Pending', 'paid' => 'Dibayar', 'preparing' => 'Disiapkan', 'out_for_delivery' => 'Diantar', 'delivered' => 'Terkirim', 'completed' => 'Selesai'];
+                            $flows = ['pending' => 'Pending', 'confirmed' => 'Dikonfirmasi', 'preparing' => 'Disiapkan', 'ready' => 'Sedang Diantar', 'completed' => 'Selesai'];
                         }
                         $statusArray = array_keys($flows);
                         $currentIndex = array_search($order->status, $statusArray);

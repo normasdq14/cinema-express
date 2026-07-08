@@ -37,7 +37,7 @@ class SeatRepository extends ScopedRepository
                 $seats[] = [
                     'studio_id' => $studioId,
                     'seat_row' => $rowLetter,
-                    'seat_number' => $rowLetter . $c,
+                    'seat_number' => $c,
                     'status' => 'available'
                 ];
             }

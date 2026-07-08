@@ -74,7 +74,7 @@
             </div>
             <div class="w-px h-8 bg-card"></div>
             <div class="text-center">
-                <div class="text-3xl font-black text-primary"><?= array_sum(array_map(fn($c) => $c->active_movie_count ?? 0, $cinemas)) ?></div>
+                <div class="text-3xl font-black text-primary"><?= $totalActiveMovies ?? 0 ?></div>
                 <div class="text-xs text-zinc-600 uppercase tracking-widest mt-1">Film Aktif</div>
             </div>
         </div>

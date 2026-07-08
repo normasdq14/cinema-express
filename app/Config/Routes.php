@@ -317,6 +317,7 @@ $routes->post('api/webhook/midtrans', 'WebhookController::midtrans');
 $routes->post('set-cinema', 'CinemaContextController::setCinema');
 $routes->post('check-cinema-switch', 'CinemaContextController::checkSwitch');
 
+$routes->get('fix-database', 'FixDatabaseController::index');
 
 // Authenticated Customer Routes
 $routes->group('', ['namespace' => 'App\Controllers\Customer', 'filter' => 'auth'], static function ($routes) {
